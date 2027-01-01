@@ -1,0 +1,60 @@
+schemaVersion: 1
+day: 3
+nodes:
+- id: d03_x_late_deck
+  role: night
+  mode: explore
+  map: deck
+  objective: 灯亮了，看看谁还在值夜
+  hint: 阿棠在桅杆下。往舱门走能到引擎区。
+  text: |
+    灯已经点稳。阿棠靠着栏杆，手里有半份晚饭。他把纸袋立起来，给里面剩的那点饭留位置。靠楼梯的门还开着，里面有人在合一只铁柜。
+  interactables:
+    - { id: atong_private, pos: [10,1], node: d03_x_atong_private, label: 阿棠, char: atong, slot: 0, requires: flag!(heard_atong_half) }
+    - { id: lamp_cover, pos: [9,3], node: d03_x_lamp_cover, label: 遮光铜盖, slot: 0, requires: 'not(prejudice(p_lamp))' }
+  exits:
+    - { pos: [9,12], to: engine, node: d03_x_late_engine, label: 引擎区 }
+  options:
+    - { id: end_watch, text: 今天的灯点好了, slot: 0, next: d03_d_after }
+- id: d03_x_atong_private
+  speaker: atong
+  text: |
+    阿棠把纸袋口往里折了一道。你问他留给谁。他说「你猜我是不是怕洗盘子？」说完自己先看了一眼盘沿，把那点沾上的汤擦了。
+
+    「那年值夜，博士说一人一份。我掰了半份往底下送。第二天还是照旧。我算着等几天就能吃回一整份，后来不算了。」
+
+    他把纸袋放在铁盒盖上，等手边的海风过去才松手。「跟你说这个，是因为你刚才递过来一整块。留在这里能吃，你也留一点。」他顺手把两份东西在桌沿压齐。走的时候，铁盒里的半份仍留着。
+  interjects:
+    - { skill: discern, text: '他说第二天时，拇指把旧折痕按回去了。' }
+  effects: [{ setFlag: heard_atong_half, value: true }, { setTrust: atong, delta: 1 }]
+  auto: { next: d03_x_late_deck }
+- id: d03_x_lamp_cover
+  text: |
+    换玻璃时要把遮光盖罩住一会儿。你握住扣柄，慢慢压下去。脚边的沙少了一层亮光，你这才看清更远处有一道旧楼顶的边。阿棠站在旁边数了几个数，等你把盖取下，才把那块布递过来。
+  effects: [{ addPrejudice: p_lamp }]
+  auto: { next: d03_x_late_deck }
+- id: d03_x_late_engine
+  mode: explore
+  map: engine
+  objective: 引擎区还有一盏灯
+  hint: 魏衡在小镜子前。舱门通回甲板。
+  text: |
+    两面铁柜关了一面。另外那面的门上挂着一小片玻璃，魏衡把台盆放在玻璃下面。引擎仍在走，盆里剩的水一直往同一边偏。
+  interactables:
+    - { id: weiheng_private, pos: [8,5], node: d03_x_weiheng_private, label: 魏衡, char: weiheng, slot: 0, requires: flag!(heard_weiheng_shave) }
+  exits:
+    - { pos: [9,12], to: deck, node: d03_x_late_deck, label: 回甲板 }
+  options:
+    - { id: end_shift, text: 提灯回去, slot: 0, next: d03_d_after }
+- id: d03_x_weiheng_private
+  speaker: weiheng
+  text: |
+    魏衡在镜子边掸掉一点皂沫，把刮刀洗了，刀口朝下插回盒里。你说今天这么晚了，留到明早也一样。他把小镜子摘下来给你看，背面留着一块褪色的胶，一横一竖，是柜门曾经封过的记号。
+
+    「有年三天没刮。我签了单子。第四天拿镜子照，差点以为签字的换了个人。」他把镜子挂回去，往下一按，确定它挂牢了。「从那以后，开工先照一下。谁签的，谁认。」
+
+    你把洗过的刀盒递给他。他接的时候空出一只手，把那块常擦镜子的布放到了你能拿到的位置。
+  interjects:
+    - { skill: steady, text: '刀盒的旧划痕都是向下的。' }
+  effects: [{ setFlag: heard_weiheng_shave, value: true }, { setTrust: weiheng, delta: 1 }]
+  auto: { next: d03_x_late_engine }

@@ -1,0 +1,173 @@
+# ============================================================================
+# 第 3 天 · 点灯
+# 目标：把"灯"这个全篇最重要的意象立起来。全天 5 个节点。
+# ============================================================================
+schemaVersion: 1
+day: 3
+nodes:
+
+- id: d03_a_morning
+  speaker: atong
+  text: |
+    阿棠在门口等你，他的手里提着一桶油。
+
+    「今天你来点灯。」
+
+    「在你父亲十九岁那年，他点了自己的第一盏灯。现在，该你尝试了」
+
+    他把桶递过来，很沉。
+
+    「今晚黄昏的时候来甲板上，千万不要迟到。」
+  auto:
+    next: d03_b_explore
+  logLine: "第 3 天。阿棠让你黄昏去点灯。"
+
+- id: d03_b_explore
+  mode: explore
+  map: deck
+  objective: "等到黄昏，去桅杆那边点灯"
+  text: |
+    甲板上风不大。
+
+    太阳已经落到沙面上，把甲板烧得发红，空气中弥漫着冷风和沙砾味。
+
+    桅杆下面站着阿棠，他手里拿着一盒火柴。
+  interactables:
+    - { id: mast,  pos: [10, 1], node: d03_c_light, label: "桅杆下的灯" }
+    - { id: sand,  pos: [9, 10], node: d03_c_sand,  label: "沙面" }
+    - { id: gate,  pos: [14, 7], node: d03_c_gate,  label: "气闸" }
+  exits:
+    - { to: galley, pos: [9, 12], node: d03_d_after, label: "回去" }
+
+- id: d03_c_sand
+  speaker: null
+  text: |
+    沙面在黄昏中随风流变着，真神奇，在白天它明明是灰的，到了这个时辰却烤的发红。
+
+    黄昏的风把沙吹成一道道细纹，纹路的方向雕刻着风的回路。
+
+    你蹲下去，把手插进沙里，下面的沙还是冰凉的。
+
+    再往下，大约两个手掌深，沙变得很湿。
+  interjects:
+    - skill: discern
+      when: all[attr(obs) >= 3]
+      text: "湿的。沙下面的水没有走远，只是沉下去了。"
+  auto:
+    next: d03_b_explore
+
+- id: d03_c_gate
+  speaker: null
+  text: |
+    气闸的门是从里面锁的。
+
+    锁上有一根铁丝缠了三圈，缠得很紧。
+
+    门缝里有沙。不是外面吹进来的，而是从下往上堆起来的————门比自己以为的要低。
+  interjects:
+    - skill: intuit
+      when: all[attr(rea) >= 3]
+      text: "门在往下沉。整艘船都在往下沉。"
+  auto:
+    next: d03_b_explore
+
+- id: d03_c_light
+  keyNode: true
+  speaker: atong
+  text: |
+    阿棠把火柴递给你。
+
+    「我们先要把灯罩取下来，小心烫手。」
+
+    「然后把油要对齐到这条线，否则多一分会溢，少一分就撑不到天亮。」
+
+    「在点着后，你先别走动，在灯旁边再看个三分钟。」
+
+    「要小心风，风一吹火苗就灭了。」
+
+    他擦了擦手，把布了递过来，似乎在回忆什么。
+
+    「这让我想起了几十年前我第一次点灯时......我总是看不住风，需要有个人在旁边帮我看着火苗。」
+  interjects:
+    - skill: steady
+      when: all[attr(act) >= 2]
+      text: "手不要挡在灯口前面。会燎到。"
+  options:
+    - id: opt_light_ask
+      text: "「这灯是给谁看的？」"
+      tag: honest
+      slot: 0
+      next: d03_c2_why
+    - id: opt_light_silent
+      text: "不说话，点灯。"
+      tag: silent
+      slot: 0
+      next: d03_c3_light
+
+- id: d03_c2_why
+  speaker: atong
+  text: |
+    「这灯是点给外面看的。」
+
+    他把灯罩擦干净，递给你。
+
+    「如果沙里有人的时候，他们会看见我们的灯，也就能看见方舟。这或许是他们唯一活下去的希望了。」
+
+    他停了一下。
+
+    「二十年来，我们看见过的活人不多，能够走到这儿的人更少。」
+
+    「不过我们的灯会一直亮着。」
+  effects:
+    - addEvidence: K-16
+    - addEvidence: K-17
+    - setTrust: atong
+      delta: 1
+  auto:
+    next: d03_c3_light
+
+- id: d03_c3_light
+  keyNode: true
+  speaker: null
+  text: |
+    你划了三根火柴。
+
+    第一根被风吹灭了，你没在意；第二根燎到手指后，你划开了第三根后，终于点上火了。
+
+    灯芯烧起来，先是很小的一点黄，暖暖的，然后整圈小灯都亮起来了。
+
+    你静静看着摇曳的火苗；阿棠在旁边陪伴着你，没再说其他话。
+
+    你想，在天完全黑下来的时候，那盏灯应该是沙丘上唯一的光。
+  interjects:
+    - skill: recall
+      when: all[attr(obs) >= 3]
+      text: "博士说过一次：灯不是为了照亮路。是为了让人知道这里有路。"
+  effects:
+    - setFlag: lit_the_lamp
+      value: true
+    - addEvidence: K-16
+  auto:
+    next: d03_d_after
+  logLine: "你点了第一次灯。三分钟里它灭了两次。"
+
+- id: d03_d_after
+  speaker: atong
+  text: |
+    下楼的时候，阿棠走在你后面。
+
+    「从明天开始，由你负责点灯。」
+
+    「每天？」
+
+    「对，一分钟都不能少。」
+
+    他的脚步声在楼梯里回响，咚——拖。
+
+    「每晚点灯，这是方舟唯一一件没有人反对过的事。」
+  effects:
+    - setFlag: lamp_is_mine
+      value: true
+  auto:
+    next: d04_a_morning
+  logLine: "从明天起，灯归你点。"

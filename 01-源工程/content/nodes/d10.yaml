@@ -1,0 +1,191 @@
+# ============================================================================
+# 第 10 天 · 表跟着纸走
+# 目标：让"显示板上的数字不是量出来的"这件事被自己看出来。
+# 语气参照 d01.yaml：每句补足语境，对话完整解释，不要电报体。
+# ============================================================================
+schemaVersion: 1
+day: 10
+nodes:
+
+- id: d10_morning
+  role: morning
+  keyNode: true
+  text: |
+    舰桥早上响过三下，短而洪亮，窗玻璃毫无反应。
+
+    那是显示板自己的提示音。往常声音落下，五根光带会跟着跳，玻璃也震动出声。今天只有板子在响，声音像是从别处传来的。
+
+    魏衡比你早到，一言不发抄完五栏余量。他把铅笔横在纸上，右上角压着一只刚拆下来的螺帽——你猜那是从右边外壳卸的。
+
+    他叫你坐窄一点的那把椅子，别压住背后的管子。旋即自己转身去了趟门口，把要送出去的单子折一个角。你偷偷瞥见夹子里压着两张同天的账——外面那张盖过印，靠里那张连签名栏都是空的。
+
+    楼下提桶的人会在过道里叫一次配给数。他叫第一遍的时候魏衡没有抬头，叫第二遍才慢悠悠掀开纸。第一张每栏的间距一样宽，第二张最左边多留出一截。
+    
+    像是故意空着，等着写"谁先拿到那份水"。
+  auto: { next: d10_hub }
+
+- id: d10_hub
+  mode: explore
+  map: bridge
+  objective: 从显示板背后看接线
+  hint: 先看余量光带。要找接线的来路，得翻开桌后的夹子。
+  text: |
+    外壳右边比左边高出一指头，灯照进去，只看得见两根同色的铜线。
+
+    两张写着同一天日期的纸压在一起，中间夹着支横放的铅笔。魏衡站在门口，等那张刚送出去的单据有个回音。
+    
+    希望能等来吧，你想。
+  interactables:
+    - { id: wire, pos: [15,7], node: d10_wire, label: 显示板背面, slot: 0 }
+    - { id: manual, pos: [7,4], node: d10_manual, label: 检修夹, slot: 1, requires: flag(panel_opened) }
+    - { id: weiheng, pos: [12,8], node: d10_talk, label: 魏衡, char: weiheng, slot: 1, requires: flag(panel_opened) }
+    - { id: notify, pos: [10,10], node: d10_decide, label: 待寄的便笺, slot: 1, requires: 'all[flag(panel_opened),flag!(ledger_decided)]' }
+    - { id: calendar, pos: [6,2], node: d10_calendar, label: 勘测页夹, slot: 0 }
+  options:
+    - { id: d10_sleep, text: 结束今天, slot: 0, endDay: true, requires: flag(panel_opened), next: d10_night }
+
+- id: d10_wire
+  text: |
+    你卸下一颗松着的螺钉，把外壳轻轻托起来。
+
+    一根铜线绕在里面，它蜿蜒到玻璃背后就看不见了，那是一个封锡的小盒。另一根顺着支架朝下，走到挂钩那里戛然而止。
+    
+    钩子是用过的，内侧一圈被铜磨亮，可接口处已经干得发白。
+
+    拿灯凑近看，接口四周有一圈早先留下的油渍，往外没有新的擦痕。
+
+    也就是说，这根线不是昨天断的。有人把它从钩子上摘下来，已经有些日子了，而玻璃上的数字照旧每天在跳。
+  effects: [{ setFlag: panel_opened, value: true }]
+  auto: { next: d10_hub }
+
+- id: d10_manual
+  text: |
+    检修夹里是最后一版线路图，同一张纸改过两次。
+
+    印刷的线路往计量头走，这没有问题。手画的那条却在半路掉了头，径直接进登记室。夹在图上的那截铜样，和显示板背后那根一模一样。
+
+    你的手指顺着线走到底，停在写着日期和抄表人名字的那个方框上。计量头根本没有留在回路里。
+
+    改图的墨在纸角漏过一点，似乎证明有人拿一张旧单贴上去，盖住新回路的起点。你掀起旧单一角，下面残留着原来量水时手绘的记号。
+  knowledge: [K-04]
+  auto: { next: d10_hub }
+
+- id: d10_talk
+  speaker: weiheng
+  text: |
+    魏衡没让你碰那个空着的接头。
+
+    他从纸堆里抽出一张空白单，铅笔头在上面游走。
+
+    「表跟着这张纸走。早上你看见的数，是昨天核过的。」
+
+    手掌翻过来，他指了指压在下面的另一份留底账。
+
+    「各舱装水的管子在下面，另一头没接过来。」
+  knowledge: [K-04]
+  options:
+    - id: ask_to_copy
+      text: 要求抄一联留底账
+      slot: 0
+      once: true
+      confrontation:
+        id: d10_copy_ledger
+        opponent: weiheng
+        text: 魏衡把两张同日期的单分开。他愿意解释为什么有第二张纸，仍按旧规矩把留底账扣在桌上。
+        dc: { persuade: normal, coerce: hard, empathize: normal, composure: normal }
+        win: d10_copy
+        lose: d10_nocopy
+    - { id: do_not_press, text: 把单子留在这里, slot: 0, next: d10_hub }
+
+- id: d10_copy
+  text: |
+    魏衡把纸放开，让你顺着原来的折痕抄出一联。
+
+    你留了个心眼，没有抄墨迹最深的那一个数，只把栏头和签名的地方照样画了出来。盖过印的单子仍旧留在桌上。
+
+    他看着你抄完，在新抄的那一联边上按了一个手印。
+  effects: [{ setFlag: ledger_rebound, value: true }]
+  auto: { next: d10_hub }
+
+- id: d10_nocopy
+  text: |
+    魏衡把留底那张收回去，换给你一页登记说明。
+
+    说明上写着，同一天可以抄两张，发出去的只有盖过印的蓝联。
+
+    你把那页放回夹子的时候，看见他在下次抄表的值班名字旁边，多加了一道横线。
+  auto: { next: d10_hub }
+
+- id: d10_calendar
+  text: |
+    勘测页夹着十一张纸，每一张右上角都有一个日期。
+
+    下面两张被折过，背面露出「二十二日」，还有博士给尺子找零点时写的那道记号。
+
+    最后一格留着指甲剐过的印子，纸却没有撕下来。像是打算回来以后，在同一根竖线上接着往下写。
+  knowledge: [K-12]
+  auto: { next: d10_hub }
+
+- id: d10_decide
+  keyNode: true
+  text: |
+    阿棠路过门口，顺手在你桌上留了一小块写单用的纸。
+
+    魏衡把盖过印的账递给来送油的人，留底那张仍旧摊在桌上。送油人的木夹里穿着今天的油票，夹子上写着班次，得等魏衡把上一联收下，他才会回去放油。
+    
+    你发现自己有两个选择。可以让这两个人里的一个知道你看见了什么，或者把小纸塞回夹子，等下一张单子来了再开口。
+
+    阿棠在门边等了一阵，送油的人过楼梯时，她闪了一下把路让开。人出去以后，魏衡还是把那张空着的便笺留在你手边。
+  options:
+    - { id: tell_atong, text: 把接线画给阿棠, slot: 0, effects: [{ setFlag: ledger_decided, value: true }, { setFlag: told_atong_ledger, value: true }], next: d10_atong }
+    - { id: tell_weiheng, text: 把接线图交给魏衡, slot: 0, effects: [{ setFlag: ledger_decided, value: true }, { setFlag: told_weiheng_ledger, value: true }, { setTrust: atong, delta: -1 }], next: d10_weiheng }
+    - { id: put_away, text: 先把便笺收起来, slot: 0, effects: [{ setFlag: ledger_decided, value: true }], next: d10_quiet }
+
+- id: d10_atong
+  speaker: atong
+  text: |
+    阿棠把图折小，用火柴盒压住两头，看了很久。
+
+    「你从哪个钩上看见的？」
+
+    他把手指按到你画的那个接口上，描了一遍，描到空着的那一截突然顿住。
+
+    下楼之前，他把自己写的字从那张小纸上擦干净，只留下你先画出来的那道弯。
+  effects: [{ setTrust: atong, delta: 1 }]
+  auto: { next: d10_hub }
+
+- id: d10_weiheng
+  speaker: weiheng
+  text: |
+    「这张先别送下去。我签收。」
+
+    魏衡把图收进桌子抽屉，在你画的接头旁边写下当天的日期，又叫人另拿一只夹子来放已经签过的单。
+
+    等你再经过的时候，送油的人拿的还是老账，不过夹子多了一只。
+  effects: [{ setTrust: weiheng, delta: 1 }]
+  auto: { next: d10_hub }
+
+- id: d10_quiet
+  text: |
+    你把纸折了两道，夹到最底下那层皮页里。
+
+    出来的时候阿棠正端着两杯水在楼梯上，见你两手空着，就分了一杯给你。
+
+    他问你有没有看见谁落下的短铅笔。
+
+    你摸了一下口袋，里面只剩那粒螺帽。
+    
+    你咽了一口水，还是决定什么都不说。
+  auto: { next: d10_hub }
+
+- id: d10_night
+  role: night
+  text: |
+    魏衡没有再让人动那块玻璃。
+
+    他用手背试了试温度，把松出来的螺钉推回原来的孔里。
+    
+    那条裂缝好像合上了，你也不再看它。
+
+    后来值夜的人来看账，只翻了一页。你下楼的时候，听见他翻回去，把写好那栏描了一遍的声音。
+  auto: { next: d11_morning }

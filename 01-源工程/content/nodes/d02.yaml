@@ -1,0 +1,675 @@
+# ============================================================================
+# 第 2 天 · 认路
+# 目标：把剩下的五个舱区走完，认识其余三个人。
+# 资源充足期的玩法：不是做任务，是搞清楚自己在哪。全部交互只给信息，不给数值。
+# ============================================================================
+schemaVersion: 1
+day: 2
+nodes:
+
+- id: d02_a_morning
+  keyNode: true
+  speaker: atong
+  text: |
+    阿棠站在门口等你，他手里拿着一张纸和一盏灯。
+
+    「昨天你只看了两个地方。」
+
+    他把纸递过来，上面画着方舟结构的布局。
+
+    「今天把剩下的几个地方看完，分别是：舰桥、引擎区、医疗区、底舱、穹顶。」
+
+  interjects:
+    - skill: research
+      when: all[attr(rea) >= 2]
+      text: "图上七个格子，底舱画得比别的小一半。他是故意的。"
+  effects:
+    - setFlag: got_floor_plan
+      value: true
+    - addItem: pass_signed
+      count: 1
+  auto:
+    next: d02_b_bridge
+  logLine: "第 2 天。阿棠给你一张船的剖面图，让你把剩下的五个地方走完。"
+
+# ------------------------------------------------------------------ 舰桥
+- id: d02_b_bridge
+  mode: explore
+  map: bridge
+  objective: "看完舰桥"
+  text: |
+    舰桥在船的最前面，这里比别处能高上半层。
+
+    迎面摆布着一排舷窗，玻璃上有几道细划痕，说明被人擦过很多次。
+
+    你看见正中间有一块板亮着的板，这是什么？
+  interactables:
+    - { id: display, pos: [15, 7], node: d02_b_display, label: "显示板" }
+    - { id: chart,   pos: [4, 4],  node: d02_b_chart,   label: "海图桌" }
+    - { id: window,  pos: [6, 2],  node: d02_b_window,  label: "舷窗" }
+  exits:
+    - { to: engine, pos: [9, 12], node: d02_c_engine, label: "引擎区" }
+
+- id: d02_b_display
+  keyNode: true
+  speaker: null
+  text: |
+    这块板足足有一张桌面那么大，上面显示着五根竖着的光条。
+
+    “水、食、药、油、氧“......每一根后面还有一行数字。
+
+    数值都很稳。水 55，食物 81，药 28，油 62，氧 97。
+
+    好像是资源板呢...在板面的右下角有一行小字：「数据由授权人每日核对。」
+
+    你想找一找授权人的签名，但一无所获。
+
+  interjects:
+    - skill: recall
+      when: all[attr(obs) >= 2]
+      text: "博士每天早上第一件事就是来这儿。他从来不让人跟着。"
+  effects:
+    - addEvidence: K-04
+  auto:
+    next: d02_b_bridge
+  logLine: "舰桥上有一块显示板，五根光条，数值稳定。右下角没签名。"
+
+- id: d02_b_chart
+  speaker: null
+  text: |
+    海图桌上面摊着一张很大的纸，用四个铜板压着角。
+
+    纸上是深蓝色的大海，上面画着等深线。
+
+    在这张图的边角处有一行手写字：北大西洋，北纬 42°，西经 31°。
+
+    你反复翻阅着，却没法在图上找到方舟的标记，真奇怪。
+  interjects:
+    - skill: recall
+      when: all[attr(obs) >= 3]
+      text: "博士说过：等水回来，这张图就用得上了。"
+  effects:
+    - addEvidence: K-13
+  auto:
+    next: d02_b_bridge
+
+- id: d02_b_window
+  speaker: null
+  text: |
+    舷窗外面是灰的，好像沙尘暴又要来了。
+
+    细沙浮在空气里，一直不落，一粒一粒地砸在窗户上。
+
+    你努力眺望，却看不到十米以外的东西。
+
+    玻璃上的一道划痕吸引了你的注意：这道划痕很长，从左上到右下，好像是用指甲抠出来的。
+  interjects:
+    - skill: sight
+      when: all[attr(obs) >= 3]
+      text: "划痕的边缘发亮。抠了很久，不是一次。"
+  auto:
+    next: d02_b_bridge
+
+# ------------------------------------------------------------------ 引擎区
+- id: d02_c_engine
+  mode: explore
+  map: engine
+  objective: "看完引擎区"
+  text: |
+    引擎区比舰桥热。空气里弥漫着柴油味。
+
+    三台机组并列排成一排，浩浩荡荡的。
+    
+    中间的那台机器最旧，最底下那台看起来好一些。
+
+    ......有个人正蹲在最旧的那台前面，背对着你。
+  interactables:
+    - { id: crew,    pos: [8, 5],  node: d02_c_weiheng, label: "配给官" }
+    - { id: unit,    pos: [4, 3],  node: d02_c_unit,    label: "机组" }
+    - { id: crates,  pos: [6, 6],  node: d02_c_crates,  label: "补给箱" }
+  exits:
+    - { to: hold, pos: [18, 6], node: d02_d_hold, label: "升降机下到底舱" }
+
+- id: d02_c_weiheng
+  keyNode: true
+  speaker: weiheng
+  text: |
+    他站了起来，这是一张年轻的面孔，并且收拾得十分整齐。他的袖口、领口都扣得一丝不苟，显得认真而严谨。
+
+    「我知道你，你是拾。」
+
+    「你好，我是魏衡，是方舟的配给官。凡是你父亲签的物资单，都由我负责发放。」
+
+    他把手在裤子上擦了一下。
+
+    「从今天开始，由你负责签物资单，在物资单上面会写着每天分配的资源，你需要决定如何分配这些物资，而我负责为物资计数。」
+
+    「我会如实地记录下每天物资变化的数量，若数额有不妥之处，我将停止发放签单中的物资。」
+
+    「......很抱歉，并不是我不想帮你。」
+  interjects:
+    - skill: empathize
+      when: all[attr(soc) >= 3]
+      text: "他说『并不是我不想帮你』的时候，眼睛看了别处。"
+  options:
+    - id: opt_ask_how
+      text: "「你先教我怎么算。」"
+      tag: honest
+      slot: 0
+      effects:
+        - setTrust: weiheng
+          delta: 1
+      next: d02_c_weiheng2
+    - id: opt_ask_why
+      text: "「账不能改一点吗？」"
+      tag: honest
+      slot: 0
+      next: d02_c_weiheng3
+    - id: opt_leave
+      text: "点头，走开。"
+      tag: silent
+      slot: 0
+      next: d02_c_engine
+
+- id: d02_c_weiheng2
+  speaker: weiheng
+  text: |
+    他愣了一下，然后蹲下去，用手指在地上画。
+
+    「船的日耗是固定的。五十个人，一天四份水，四份粮，两份药，三份油。」
+
+    「所以，你每签一张多余的单子，都是抢占了一份他人应该获得的物资。」
+
+    他把地上的东西擦掉。
+
+    「所以我们要尽量地保持住分配的公平，只有这样，制度才能继续维系下去」
+  effects:
+    - addEvidence: K-01
+    - setTrust: weiheng
+      delta: 1
+  auto:
+    next: d02_c_engine
+
+- id: d02_c_weiheng3
+  speaker: weiheng
+  text: |
+    「修改并不能阻止资源的减少，这是做假账欺骗人心。」
+
+    他指了指中间那台机组。
+
+    「如果你今天替厨房多签十份，明天厨房还会来，后天别人也会来。那么一个月以后，方舟上的物资就不够维持生计了。」
+  effects:
+    - setTrust: weiheng
+      delta: 1
+  auto:
+    next: d02_c_engine
+
+- id: d02_c_unit
+  speaker: null
+  text: |
+    三台机组，只有两台在转。
+
+    最下面那台是新的，漆还没掉，接缝上的螺栓一个不缺。
+
+    中间那台旧的，外壳上贴着一条胶带，胶带下面写着一行字：「别拆。」
+
+    「别拆」两个字写得很重，笔尖把胶带戳破了。
+  interjects:
+    - skill: dismantle
+      when: all[attr(rea) >= 3]
+      text: "第三台不是备用的。它的零件一直在被拆走，去补另外两台。"
+  effects:
+    - addEvidence: K-18
+  auto:
+    next: d02_c_engine
+
+- id: d02_c_crates
+  speaker: null
+  text: |
+    四个补给箱，铁皮的，两米见方。
+
+    三个封着，封条上有编号和日期。第四个开着，里面剩半箱水，用塑料布盖着。
+
+    箱壁内侧写着一行字，是刻的：「第十八箱。谁动谁死。」
+
+    字迹很旧，划得很深。
+  interjects:
+    - skill: discern
+      when: all[attr(obs) >= 3]
+      text: "「谁动谁死」的刻痕里有新的刮痕。有东西被拿走过，不止一次。"
+  auto:
+    next: d02_c_engine
+
+# ------------------------------------------------------------------ 底舱
+- id: d02_d_hold
+  mode: explore
+  map: hold
+  objective: "看完底舱"
+  tint: dark
+  text: |
+    升降机往下走了大概十秒。
+
+    浓浓的热气扑面而来，你能明显感觉到下面比上面热，甚至还也比上面干。
+
+    走廊昏暗，显得阴阴沉沉的，天花板上只有两盏灯，还有一盏已经坏了。
+
+    在包厢中，二十六张床挤在一起；有人还在里面休息睡着，没有人抬头看你。
+  interactables:
+    - { id: guard,  pos: [3, 8],  node: d02_d_xingshan, label: "安保官" }
+    - { id: writer, pos: [12, 4], node: d02_d_bailing,  label: "画画的人" }
+    - { id: boiler, pos: [6, 2],  node: d02_d_boiler,   label: "锅炉" }
+  exits:
+    - { to: ward, pos: [9, 12], node: d02_e_ward, label: "上去，去医疗区" }
+
+- id: d02_d_xingshan
+  keyNode: true
+  speaker: xingshan
+  text: |
+    你站在门口，看见有一个人从床上走来。他比魏衡高了至少一个头，刀疤脸，左臂比右臂粗。
+
+    「上面的人不常下来，你看起来有些面生。」
+
+    他站起来，走到你面前。他走路静悄悄的，没有声音。
+
+    「我叫邢山，底舱归我管。」
+
+    「不知道你父亲有没有交代过你，别下底舱？」
+
+    他笑了一下，不算友善。
+
+    「他说的对，这边真是个烂地方。」
+  interjects:
+    - skill: empathize
+      when: all[attr(soc) >= 3]
+      text: "他站得比你近半格。他在试你退不退。"
+  options:
+    - id: opt_stand
+      text: "不退。"
+      tag: honest
+      slot: 0
+      effects:
+        - setTrust: xingshan
+          delta: 1
+      next: d02_d_xingshan2
+    - id: opt_step_back
+      text: "退半步。"
+      tag: coward
+      slot: 0
+      next: d02_d_xingshan2
+    - id: opt_ask_count
+      text: "「这里住几个人？」"
+      tag: bureaucratic
+      slot: 0
+      effects:
+        - setTrust: xingshan
+          delta: 1
+      next: d02_d_xingshan3
+
+- id: d02_d_xingshan2
+  speaker: xingshan
+  text: |
+    「行。」
+
+    他退回去，坐回床上。
+
+    「有一件事你得知道。上面的人吃饭按人头发，但底舱不是。」
+
+    「底舱按床位发物资，总共二十三个床位，就发二十三份。」
+
+    他把手插进口袋。
+
+    「你记住就好，不用细问。」
+  effects:
+    - addEvidence: K-07
+  auto:
+    next: d02_d_hold
+
+- id: d02_d_xingshan3
+  speaker: xingshan
+  text: |
+    「二十三个。」
+
+    他答得很快，快得像背过。
+
+    然后他补了一句：
+
+    「按床位数。」
+
+    他说完就不再看你了。
+
+    他说完就不再看你了。他没有说住着几个人。
+  interjects:
+    - skill: intuit
+      when: all[attr(rea) >= 3]
+      text: "他答的是床位数。他刻意加了「按床位数」三个字。"
+  effects:
+    - addEvidence: K-07
+  auto:
+    next: d02_d_hold
+
+- id: d02_d_bailing
+  speaker: bailing
+  text: |
+    最里面那张床上坐着一个人，他很瘦，脸色白得像面纸一样；他正用一根烧黑的木条在墙上画画。
+
+    你好奇地看向墙面，墙上已经被他的画填满了。这男人画的都是同一样东西：一艘停在沙里的船。
+
+    他画的时候不看墙，直直地看你的手。
+
+    「你的手上没有茧。」
+
+    「我知道你，孩子，你现在是博士的接班人。」
+
+    他把木条放下。
+
+    「欢迎你来到方舟，我叫白零；你能借我一支笔吗。」
+  interjects:
+    - skill: empathize
+      when: all[attr(soc) >= 3]
+      text: "他问得很自然。他要的不是笔。"
+  options:
+    - id: opt_give_pen
+      text: "「我明天带一支给你。」"
+      tag: kind
+      slot: 0
+      effects:
+        - setTrust: bailing
+          delta: 2
+      next: d02_d_bailing2
+    - id: opt_ask_draw
+      text: "「你画这个画了多久？」"
+      tag: honest
+      slot: 0
+      next: d02_d_bailing3
+    - id: opt_walk
+      text: "走开。"
+      tag: silent
+      slot: 0
+      next: d02_d_hold
+
+- id: d02_d_bailing2
+  speaker: bailing
+  text: |
+    他看了你两秒。
+
+    「不用。」
+
+    他重新拿起木条。
+
+    「哈哈，其实你带了我也不会用，笔很容易就用完了。」
+
+    他把木条在手里转了一下，又继续画。
+
+    「有心就好，有心就好。」
+  effects:
+    - setTrust: bailing
+      delta: 1
+  auto:
+    next: d02_d_hold
+
+- id: d02_d_bailing3
+  speaker: bailing
+  text: |
+    「三年。」
+
+    他没有抬头。
+
+    「每年画一遍。第一年画的是船在走。第二年画的是船停着。第三年————」
+
+    他把木条停下来。
+
+    「第三年我画的是船停着，而且没有人下来。」
+
+    「今年是第四年，我还没想好怎么画。」
+  effects:
+    - addEvidence: K-23
+    - setTrust: bailing
+      delta: 1
+  auto:
+    next: d02_d_hold
+
+- id: d02_d_boiler
+  speaker: null
+  text: |
+    锅炉在底舱最里面，铁皮上有一层白垢。
+
+    锅炉后面还有一块地方，被一块布挡着。布后面有呼吸声。
+
+    不是一个人的呼吸。
+
+    你站着听了一会儿，布没有动。
+  interjects:
+    - skill: listen
+      when: all[attr(obs) >= 3]
+      text: "三个人的呼吸。有一个很浅。"
+  effects:
+    - setFlag: heard_behind_boiler
+      value: true
+  auto:
+    next: d02_d_hold
+
+
+# ------------------------------------------------------------------ 医疗区
+- id: d02_e_ward
+  mode: explore
+  map: ward
+  objective: "看完医疗区"
+  text: |
+    医疗区在生活区后面，隔着一道布帘。
+
+    六张床，三张空着。空着的那三张床单是卷起来的，卷得很紧。
+
+    一个老人正在给一张床换布。
+  interactables:
+    - { id: elder, pos: [10, 5], node: d02_e_elder, label: "老医生" }
+    - { id: beds,  pos: [3, 2],  node: d02_e_beds,  label: "空床" }
+    - { id: dial,  pos: [10, 5], node: d02_e_dial,  label: "透析机" }
+  exits:
+    - { to: dome, pos: [9, 12], node: d02_f_dome, label: "去生态穹顶" }
+
+- id: d02_e_elder
+  speaker: null
+  text: |
+    「你是拾。」
+
+    老人没有抬头，继续换布。他的手在抖，布铺了三次才铺平。
+
+    「我姓什么已经没人记得了。他们都叫我老医生。」
+
+    他直起腰。
+
+    「这里只有一件事你要知道：药是有限的。其他的事情，比如你哪天怎么分配，或者要给谁吃，我都不会替你决定。」
+  interjects:
+    - skill: empathize
+      when: all[attr(soc) >= 3]
+      text: "他说「我不会替你决定」的时候，声音里有一点松。他等这句话等了很久。"
+  effects:
+    - setTrust: elder_ru
+      delta: 1
+  auto:
+    next: d02_e_ward
+
+- id: d02_e_beds
+  speaker: null
+  text: |
+    三张空床，床单卷得很紧，卷成一卷立在床头。
+
+    每卷上面用铅笔写了一个名字，写了又划掉。
+
+    划掉的笔迹不是同一个人。
+
+    你把其中一卷立起来看了很久，感觉床单里面还有其他东西。
+  interjects:
+    - skill: discern
+      when: all[attr(obs) >= 3]
+      text: "三卷的名字，划线的方式不一样。第一笔有人从右边划，有人从左边。"
+  effects:
+    - addEvidence: K-09
+  auto:
+    next: d02_e_ward
+
+- id: d02_e_dial
+  speaker: null
+  text: |
+    透析机在墙角，上面接着四根管子。机器的侧面还贴着一张纸，写好了使用时间。
+
+    纸上的最后一行是三天前，写的人签了一个字：魏。
+
+    纸上还有一栏叫「药签」，目前还是空着的。
+  interjects:
+    - skill: research
+      when: all[attr(rea) >= 3]
+      text: "用了七次。领了五张药签。差两次的账，谁补的？"
+  auto:
+    next: d02_e_ward
+
+# ------------------------------------------------------------------ 生态穹顶
+- id: d02_f_dome
+  mode: explore
+  map: dome
+  objective: "看完生态穹顶"
+  text: |
+    穹顶在船的左舷，最顶上是一层半透明的板，但现在被沙磨毛了。
+
+    阳光并不耀眼，在透进来就慢慢散开，光线微弱到看不见影子。
+
+    里面有四块种植槽，长的东西不高，绿的。
+
+    有个人蹲在最里面那块槽边上，正在拔草。
+  interactables:
+    - { id: gardener, pos: [6, 2], node: d02_f_gardener, label: "园丁" }
+    - { id: plants,   pos: [4, 6], node: d02_f_plants,   label: "种植槽" }
+  exits:
+    - { to: galley, pos: [9, 12], node: d02_g_night, label: "回食堂" }
+
+- id: d02_f_gardener
+  speaker: null
+  text: |
+    「嘿，别踩槽边，边塌了会漏土。」
+
+    他一边说一边拔草，没有回头。
+
+    「第一次来？我叫什么不重要，你得记住，这四块槽都归我管。」
+
+    「方舟上面的氧气全靠这四块供给，这些绿化一天能补三份氧；前提是我每天都得在，我得一直维护着它们。」
+
+    他把一把草扔到一边。
+
+    「好了，其他的事我都不管，反正我不救任何人，让我种东西吧。」
+  interjects:
+    - skill: intuit
+      when: all[attr(rea) >= 3]
+      text: "他说「不救任何人」的声音很平。他在这个说法上练过很多次。"
+  effects:
+    - addEvidence: K-08
+  auto:
+    next: d02_f_dome
+
+- id: d02_f_plants
+  speaker: null
+  text: |
+    四块槽中，有两块长着东西，一块半死，还有一块空着。
+
+    半死的那块槽中，土是白色的，上面有一层盐；空着的那块槽中，土看起来被翻过，不过还没种植。
+
+    槽边挂着一个小本子，记着每天浇多少水。
+  effects:
+    - setFlag: dome_seen
+      value: true
+  auto:
+    next: d02_f_dome
+
+# ------------------------------------------------------------------ 夜里
+- id: d02_g_night
+  keyNode: true
+  speaker: atong
+  text: |
+    晚上阿棠来收灯。
+
+    「看完了？」
+
+    「看完了。」
+
+    「那你觉得，方舟上面的最大困难是什么？」
+
+    他没有给你选项。他把灯放在地上，蹲下来，等你说话。
+  interjects:
+    - skill: composure
+      when: all[attr(soc) >= 3]
+      text: "他不是在考你。他想听你怎么想。"
+  options:
+    - id: opt_hard_water
+      text: "「没水。」"
+      tag: honest
+      slot: 0
+      next: d02_g_night2
+    - id: opt_hard_people
+      text: "「让人听话。」"
+      tag: honest
+      slot: 0
+      next: d02_g_night3
+    - id: opt_hard_truth
+      text: "「让人知道真实情况。」"
+      tag: honest
+      slot: 0
+      next: d02_g_night4
+
+- id: d02_g_night2
+  speaker: atong
+  text: |
+    「水总会有的，找不到就找别的水。」
+
+    「毕竟这是可以计算的资源。算得出来的东西，都不算最难的那一类。」
+
+    他把灯提起来一点，照了照楼梯口。
+  auto:
+    next: d02_f_end
+
+- id: d02_g_night3
+  speaker: atong
+  text: |
+    「不对。」
+
+    「让人听话不难。给饭就行。难的是————」
+
+    他把灯提起来一点。
+
+    「难的是听话的人后来发现，你骗了他。」
+
+    他说完这句，往门外看了一眼，像是怕有人听见。
+  auto:
+    next: d02_f_end
+
+- id: d02_g_night4
+  speaker: atong
+  text: |
+    他没有立刻回答。
+
+    「你说到点了。」
+
+    他把灯挂在钩子上，挂得很正。
+
+    「这条船上最难的事，其实时说真话，因为真话注定会让一些人失去活下来的机会。」
+
+    「可如果一直不说真话，那最后所有人都会死。」
+
+    他看了你一眼，转身离去。
+  effects:
+    - setTrust: atong
+      delta: 2
+  auto:
+    next: d02_f_end
+
+- id: d02_f_end
+  speaker: null
+  text: |
+    灯灭了。
+
+    你躺在床上，聆听着安静的夜，你听见了三种水声。
+
+    食堂的，引擎的，还有船底那个不属于水的世界。
+
+    你迷迷糊糊睡着了，灯在楼下亮着，一直亮着。
+  auto:
+    next: d03_a_morning
+  logLine: "第 2 天结束。你听见三种水声。"

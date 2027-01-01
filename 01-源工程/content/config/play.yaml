@@ -1,0 +1,104 @@
+entry: d01_a_wake
+mainGates: [K-01, K-02, K-14, K-20, K-22, K-24]
+retiredNodes: [d05_gap_01, d05_gap_01b, d05_gap_03]
+saveRedirects:
+  d05_gap_01: d05_morning
+  d05_gap_01b: d05_morning
+  d05_gap_02: d05_morning
+  d05_gap_03: d05_morning
+# Characters present in a node without speaking in it (shown on the stage, e.g. d01_b: atong walks in).
+sceneCast:
+  d01_b_atang_enter: [atong]
+sceneRooms:
+  d01_: galley
+  d01_i_: deck
+  d05_: engine
+  d06_: dome
+  d07_: ward
+  d08_: galley
+  d09_: galley
+  d10_: bridge
+  d11_: bridge
+  d12_: deck
+  d13_: deck
+  d13_night_03: bridge
+  d13_night_04: hold
+  d14_: ward
+  d14_galley_: galley
+  d14_deck_: deck
+  d15_: galley
+  d16_: galley
+  d17_: bridge
+  d18_: galley
+  d19_: deck
+  d20_: deck
+overrides:
+  d01_k2_galley: { auto: d01_x_authority }
+  d01_k2_hold: { auto: d01_x_authority }
+  d01_k2_none: { auto: d01_x_authority }
+  d01_l2_refuse: { effects: [{ setFlag: refused_first, value: true }] }
+  d02_b_display: { removeEvidence: [K-04] }
+  d03_c2_why: { removeEvidence: [K-17] }
+  d03_c3_light: { auto: d03_x_late_deck }
+  d04_d_after: { auto: d04_x_hold_evening }
+  d04_e_end: { auto: d05_morning }
+  d05_gap_02: { day: 8, optionNext: d08_fold, effects: [{ setFlag: rule_written, value: true }] }
+  d13_deck_01: { auto: d13_x_bearing }
+  d13_engine_lock: { auto: d13_x_signal }
+  d14_ward_01:
+    appendOptions:
+      - { id: opt_rest_bench, text: 到门边歇一格, slot: 1, once: true, requires: 'any[res(health) <= 3,res(nerves) <= 3]', effects: [{ rest: true }], next: d14_x_bench }
+  d14_ward_02:
+    effects: [{ recordDeath: { id: ward_third, origin: ship } }]
+  d14_ward_03:
+    effects: [{ recordDeath: { id: ward_first, origin: ship } }, { recordDeath: { id: ward_second, origin: ship } }, { recordDeath: { id: ward_third, origin: ship } }]
+  d16_d_end: { auto: d17_x_entry }
+  d17_bridge_01: { auto: d17_x_glass, stockReadout: calibration }
+  d17_hub_01: { stockReadout: calibration }
+  d17_ledger_01: { auto: d17_x_handwriting }
+  d18_box_01: { auto: d18_x_ink }
+  d18_night_01: { auto: d18_x_record_fallback }
+  d19_night_01: { auto: d19_x_load_fallback }
+  d20_deck_02: { optionSlots: { opt_cut: 0, opt_keep: 0, opt_give: 0, opt_walk: 0 } }
+endingEffects:
+  END_A: [{ setFlag: decided_cut, value: true }]
+days:
+  1: { start: d01_a_wake, night: d01_m_slots, freeRoam: true }
+  2: { start: d02_a_morning, night: d02_g_night, freeRoam: true }
+  3: { start: d03_a_morning, night: d03_x_late_deck, freeRoam: true }
+  4: { start: d04_a_morning, night: d04_e_end }
+  5: { start: d05_morning, night: d05_night }
+  6: { start: d06_morning, night: d06_night, weather: 舱外干热 }
+  7: { start: d07_morning, night: d07_night, weather: 风绕舱壁 }
+  8: { start: d08_morning, night: d08_night, weather: 傍晚风细 }
+  9: { start: d09_morning, night: d09_night, weather: 背风 }
+  10: { start: d10_morning, night: d10_night, weather: 舱外起风 }
+  11: { start: d11_morning, night: d11_night, weather: 天光偏暗 }
+  12: { start: d12_morning, night: d12_night, weather: 风小 }
+  13: { start: d13_deck_01, night: d13_night_01 }
+  14: { start: d14_galley_01 }
+  15: { start: d15_a_night }
+  16: { start: d16_a_morning, night: d16_d_end }
+  17: { start: d17_x_entry, night: d17_night_01 }
+  18: { start: d18_galley_01, night: d18_night_01 }
+  19: { start: d19_deck_01, night: d19_night_01 }
+  20: { start: d20_deck_01, night: d20_deck_02 }
+prejudices:
+  - id: p_sand_count
+    name: 沙里数人
+    trigger: d13_night_06
+    positive: { reckon: 1 }
+    negative: {}
+    penalties: { sleepRecovery: -1 }
+    exclusive: p_two_seats
+  - { id: p_lamp, name: 把灯关了, trigger: d03_x_lamp_cover, positive: { sight: 1 }, negative: { empathize: -1 }, exclusive: p_watch }
+  - { id: p_handwriting, name: 博士的笔迹, trigger: d17_x_handwriting, positive: { research: 1 }, negative: { intuit: -1 }, exclusive: p_ledger }
+  - { id: p_refuse, name: 不签字, trigger: d09_hidden, requires: 'all[flag(refused_first),flag!(dialysis_decided)]', positive: { composure: 1 }, negative: {}, penalties: { trustMax: -1 } }
+  - { id: p_two_seats, name: 两个位子之间, trigger: d14_ward_02, positive: { empathize: 1 }, negative: { reckon: -1 }, exclusive: p_sand_count }
+  - { id: p_ledger, name: 记录癖, trigger: d12_record, minLogDays: 5, positive: { research: 1 }, negative: {}, penalties: { trustOnLog: -1 }, exclusive: p_handwriting }
+  - { id: p_watch, name: 值夜者, trigger: d12_night, after: [d03_x_weiheng_private, d06_watch, d12_x_slant], positive: { listen: 1 }, negative: {}, penalties: { healthMax: -1 }, exclusive: p_lamp }
+  - { id: p_drawer, name: 抽屉里的水票, trigger: d08_x_tickets, positive: { persuade: 1 }, negative: {}, penalties: { humanity: -1 } }
+  - { id: p_tilt, name: 船是歪的, trigger: d12_x_slant, positive: { dismantle: 1 }, negative: { composure: -1 } }
+  - { id: p_no_face, name: 不看脸, trigger: d15_b_repress, requires: 'all[flag(punished_child),flag(closed_gate)]', positive: { coerce: 1 }, negative: {}, penalties: { empathizeCheck: -1 } }
+  - { id: p_eleventh, name: 第十一个, trigger: d18_x_ink, positive: { intuit: 2 }, negative: {}, penalties: { nervesPerSlot: -1 } }
+  - { id: p_restitution, name: 归还, trigger: d08_x_restitution, positive: { persuade: 1 }, negative: {}, penalties: { allChecks: -1 } }

@@ -1,0 +1,245 @@
+{
+ "report": [
+  {
+   "width": 1280,
+   "name": "d01-slots",
+   "node": "阿棠 ／ 对话 6/9 「头三天不算。这三天你随便走，想去哪",
+   "n": 2,
+   "kinds": "BsBs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 1280,
+   "name": "d01-sign",
+   "node": "阿棠 ／ 对话 1/6 「现在签第一张。」 读到本段末尾 继",
+   "n": 2,
+   "kinds": "BsBs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 1280,
+   "name": "d01-return",
+   "node": "旁白 5/5 他把笔放下，两只手都放在桌上，等你回答。 ▸ ",
+   "n": 1,
+   "kinds": "Bs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 1280,
+   "name": "d02-engine-weiheng",
+   "node": "魏衡 ／ 对话 3/7 「你好，我是魏衡，是方舟的配给官。凡",
+   "n": 2,
+   "kinds": "BsBs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 1280,
+   "name": "d02-hold",
+   "node": "",
+   "n": 4,
+   "kinds": "MMMM",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 1280,
+   "name": "d02-hold-xingshan",
+   "node": "旁白 3/7 他站起来，走到你面前。他走路静悄悄的，没有声音",
+   "n": 1,
+   "kinds": "Bs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 1280,
+   "name": "d06-hub",
+   "node": "",
+   "n": 4,
+   "kinds": "MMMM",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 1280,
+   "name": "d10-hub",
+   "node": "",
+   "n": 5,
+   "kinds": "MMMMM",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 1280,
+   "name": "d13-night3",
+   "node": "魏衡 ／ 对话 3/13 「你今天在甲板上站了很久。」 读到",
+   "n": 3,
+   "kinds": "BsBsBs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 1280,
+   "name": "d17-weiheng",
+   "node": "旁白 3/11 你说，那你就直接回答我。 读到本段末尾 继续",
+   "n": 2,
+   "kinds": "BsBs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 1280,
+   "name": "d19-atong",
+   "node": "旁白 3/10 你问他怎么知道。 读到本段末尾 继续 ▸",
+   "n": 2,
+   "kinds": "BsBs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 1280,
+   "name": "d19-meet",
+   "node": "旁白 3/9 隔着六十米看对方。风把他的布吹起一角，他用一只",
+   "n": 1,
+   "kinds": "Bs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 375,
+   "name": "d01-slots",
+   "node": "阿棠 ／ 对话 6/9 「头三天不算。这三天你随便走，想去哪",
+   "n": 2,
+   "kinds": "BsBs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 375,
+   "name": "d01-sign",
+   "node": "阿棠 ／ 对话 1/6 「现在签第一张。」 读到本段末尾 继",
+   "n": 2,
+   "kinds": "BsBs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 375,
+   "name": "d01-return",
+   "node": "旁白 5/5 他把笔放下，两只手都放在桌上，等你回答。 ▸ ",
+   "n": 1,
+   "kinds": "Bs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 375,
+   "name": "d02-engine-weiheng",
+   "node": "魏衡 ／ 对话 3/7 「你好，我是魏衡，是方舟的配给官。凡",
+   "n": 1,
+   "kinds": "Bs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 375,
+   "name": "d02-hold",
+   "node": "",
+   "n": 4,
+   "kinds": "MMMM",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 375,
+   "name": "d02-hold-xingshan",
+   "node": "旁白 3/7 他站起来，走到你面前。他走路静悄悄的，没有声音",
+   "n": 1,
+   "kinds": "Bs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 375,
+   "name": "d06-hub",
+   "node": "",
+   "n": 4,
+   "kinds": "MMMM",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 375,
+   "name": "d10-hub",
+   "node": "",
+   "n": 5,
+   "kinds": "MMMMM",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 375,
+   "name": "d13-night3",
+   "node": "魏衡 ／ 对话 3/13 「你今天在甲板上站了很久。」 读到",
+   "n": 2,
+   "kinds": "BsBs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 375,
+   "name": "d17-weiheng",
+   "node": "旁白 3/11 你说，那你就直接回答我。 读到本段末尾 继续",
+   "n": 1,
+   "kinds": "Bs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 375,
+   "name": "d19-atong",
+   "node": "旁白 3/10 你问他怎么知道。 读到本段末尾 继续 ▸",
+   "n": 1,
+   "kinds": "Bs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  },
+  {
+   "width": 375,
+   "name": "d19-meet",
+   "node": "旁白 3/9 隔着六十米看对方。风把他的布吹起一角，他用一只",
+   "n": 1,
+   "kinds": "Bs",
+   "hits": [],
+   "out": [],
+   "pages": []
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,431 @@
+# ============================================================================
+# 第 17 天 · 影子重合
+# 全篇信息密度最高的一天。语气参照 d01.yaml：每句补足语境，不要电报体。
+# 约束：本日之前，任何界面不得出现真实库存。
+# ============================================================================
+schemaVersion: 1
+day: 17
+nodes:
+
+- id: d17_bridge_01
+  keyNode: true
+  speaker: null
+  text: |
+    你早上进舰桥的时候，两块显示板一闪一闪的。
+
+    一块是你天天看的那块，五根线，平稳，光条一明一暗地呼吸，和这二十年来的每一天一样。另一块在它下面，位置低一截。你以前从来没有注意过它——它一直比较暗，你从来都在注意看上面那一块。
+
+    你伸手去摸，分析两块是同一块。他们的表面摸上去是平的，只有一层玻璃：上面那层是写上去的，会跳；下面那层不动，因为它是刻在玻璃内侧的。
+
+    你在那儿站了很久，一直把手放在温的玻璃板上。
+
+    然后什么东西重合了。
+
+    五十五。三十九点六。
+
+    小数点后面那个六，是刻的。
+  interjects:
+    - skill: reckon
+      when: all[attr(rea) >= 4]
+      text: "五十五乘零点七二。三十九点六。你算了两遍，第二遍不敢信第一遍。"
+    - skill: research
+      when: all[attr(rea) >= 3]
+      text: "下面那层是刻的。刻的时候还没人想藏它——毕竟藏东西的人不会刻进玻璃里。"
+    - skill: recall
+      when: all[attr(obs) >= 4]
+      text: "博士教你读表的第一天说过：表面上的数要减一层。你当时以为他说的是锈。"
+  effects:
+    - addEvidence: K-14
+    - setFlag: saw_real
+      value: true
+  auto:
+    next: d17_hub_01
+  logLine: "第 17 天。显示板和影子重合。五十五是三十九点六。"
+
+- id: d17_hub_01
+  keyNode: true
+  speaker: null
+  text: |
+    舰桥。显示板还亮着，两块都在，上面的五十五在跳，下面的三十九点六不动。
+
+    门外有人在走动。食堂那边应该还没收——你能听见碗叠起来的声音，还有若隐若现的谈话声。
+
+    今天还剩两个小时的天光，和{sandleft}个还在沙里的人。
+
+    有些事情是今天必须做的，有些事情今天做了也没用。要好好考虑考虑了。
+  interjects:
+    - skill: composure
+      when: all[attr(soc) >= 3]
+      text: "四件事都重要。麻烦就在这里。"
+  options:
+    - id: opt_weigh
+      text: "填称重单。"
+      tag: bureaucratic
+      once: true
+      next: d17_weigh_01
+
+    - id: opt_ledger
+      text: "翻双层账本。"
+      tag: bureaucratic
+      once: true
+      requires: item(pass_signed)
+      next: d17_ledger_01
+
+    - id: opt_find_weiheng
+      text: "找魏衡。"
+      tag: honest
+      once: true
+      next: d17_weiheng_01
+
+    - id: opt_find_bailing
+      text: "找白零。"
+      tag: honest
+      once: true
+      next: d17_bailing_01
+
+    - id: opt_find_atong
+      text: "找阿棠。"
+      tag: kind
+      once: true
+      next: d17_atong_01
+
+    - id: opt_galley
+      text: "去食堂站一会儿。"
+      tag: silent
+      once: true
+      next: d17_galley_01
+
+    - id: opt_end_day
+      text: "就这样吧。到今天为止。"
+      tag: silent
+      slot: 0
+      next: d17_night_01
+
+# ------------------------------------------------------------------ 称重单
+- id: d17_weigh_01
+  keyNode: true
+  speaker: null
+  text: |
+    桌上放着一张空白的称重单。
+
+    五个格子，从上到下是水、食、药、油、氧，每个格子后面留了一条横线，等着填数字。
+
+    魏衡刚才站在这儿，现在在门口。他没有进来，也没有离开。
+
+    「填吧。」他说，「填完就不用量了。」
+
+    他退出去，轻轻把门带上。门吸上之前停了一下，留了一条两指宽的缝，他的声音混着光线和灰尘穿过门缝。
+
+    「这个月你签过的每一张单子，上面都是五十五。我签的时候也是，我签了二十年。」
+  interjects:
+    - skill: intuit
+      when: all[attr(obs) >= 3]
+      text: "他没关门。他故意留一条了缝，不是给你，是给他自己的。"
+    - skill: empathize
+      when: all[attr(soc) >= 4]
+      text: "他在外面站着，不想听落笔的声音。"
+  options:
+    - id: opt_write_real
+      text: "写下：三十九。"
+      tag: honest
+      slot: 0
+      effects:
+        - setFlag: weigh_submitted
+          value: true
+        - setFlag: weigh_correct
+          value: true
+      next: d17_bridge_03
+
+    - id: opt_write_shown
+      text: "写下：五十五。"
+      tag: lie
+      slot: 0
+      effects:
+        - setFlag: weigh_submitted
+          value: true
+      next: d17_bridge_04
+
+    - id: opt_put_down
+      text: "把单子扣在桌上。"
+      tag: silent
+      slot: 0
+      effects:
+        - adjust: { what: humanity, value: 1 }
+      next: d17_bridge_05
+
+- id: d17_bridge_03
+  keyNode: true
+  speaker: null
+  text: |
+    你写下三十九。
+
+    笔尖在纸上停了一下。这个月你签过的每一张单子上都是五十五——厨房的、医疗区的、引擎区的。签的时候你没有犹豫过，一次都没有，因为那些数字从来都是这样的。
+
+    门开了，魏衡没进来，他还是站在门口。
+
+    「对了。」
+
+    他停了两秒。
+
+    「二十年前我也写过一次。我写的是四十七。」
+
+    你问那次是对的吗。
+
+    他没有回答，只是把门关严了。你没有听见脚步声——他大概还是在门外站了一会儿才走。
+  interjects:
+    - skill: research
+      when: all[attr(rea) >= 5]
+      text: "他说四十七的时候，声音很小，像怕这个数字太吵。"
+  effects:
+    - setFlag: weigh_correct
+      value: true
+    - setTrust: weiheng
+      delta: 2
+  auto:
+    next: d17_hub_01
+  logLine: "你在称重单上写了三十九。魏衡说：二十年前我写的是四十七。"
+
+- id: d17_bridge_04
+  speaker: null
+  text: |
+    你写下五十五。
+
+    纸没有变，灯没有变，窗外还是灰蒙蒙的。
+
+    魏衡在门口说：「你想好了。」
+
+    他关上门，门吸上之前停了一下，跟昨天一样。你听见他在外面站了一会儿，然后走了。
+
+    桌上那张单子摊着，五十五那个数字还没干透。你伸手碰了一下，没干的墨在纸上晕开一个小点。
+  interjects:
+    - skill: reckon
+      when: all[attr(rea) >= 3]
+      text: "你写过五十五。你签过二十张写着五十五的单子。每一张都是你签的。"
+  options:
+    - id: opt_correct
+      text: "划掉，重写。"
+      tag: honest
+      slot: 0
+      next: d17_bridge_03
+
+    - id: opt_keep_wrong
+      text: "就这样交上去。"
+      tag: lie
+      slot: 0
+      effects:
+        - setFlag: weigh_failed_once
+          value: true
+        - adjust: { what: humanity, value: -2 }
+      next: d17_hub_01
+
+- id: d17_bridge_05
+  speaker: null
+  text: |
+    你把单子扣在桌上，纸角压住，走出舰桥。
+
+    外面的风起来了，沙贴着地面飞跑，不知道赶着去哪里。
+
+    你知道应该是多少。你算了两遍，再算也还是一样的。
+
+    但是你没有写下来。
+
+    不写下来，它就还是五十五。船上所有人还会按五十五过日子，厨房还会按五十五领水，医疗区还会按五十五开药，所有人都还能睡得着。
+
+    只是你会睡不着而已。
+  interjects:
+    - skill: empathize
+      when: all[attr(soc) >= 3]
+      text: "你知道自己为什么不写。你不是不知道，你是不想让那变成真的。"
+  effects:
+    - adjust: { what: hope, value: -1 }
+  auto:
+    next: d17_hub_01
+
+# ------------------------------------------------------------------ 翻账本
+- id: d17_ledger_01
+  keyNode: true
+  speaker: null
+  text: |
+    通行牌插进去，锁开了。锁扣里新的油蹭在了牌子上。
+
+    二十捆纸，一捆一年，连绳结的方向都一样，像船的年轮。你抽出最上面那一捆，解开。
+
+    两张纸。上面那张写着五十五，下面那张写着三十九点六，同一天写着两种笔迹。
+
+    你把下面那张翻过来对着灯仔细看。这张纸比上面那张薄一些，边缘更毛，颜色也更黄——应该不是同一年买回来的纸。
+
+    后面的捆你不用解了。你看纸边就知道，每一捆都是这样：上面那张新，下面那张旧。
+
+    最后一捆只有一张，纸比别的都白。上面写着日期和一行简单的字：今天没算。
+  interjects:
+    - skill: research
+      when: all[attr(rea) >= 4]
+      text: "上面那层的纸换过三次。下面那层二十年没换——同一个来源，同一种纸。"
+  effects:
+    - addEvidence: K-11
+    - setFlag: ledger_seen
+      value: true
+  auto:
+    next: d17_hub_01
+  logLine: "二十捆纸。每一捆两张，两种笔迹。"
+
+# ------------------------------------------------------------------ 找魏衡
+- id: d17_weiheng_01
+  keyNode: true
+  speaker: weiheng
+  text: |
+    魏衡在引擎区，蹲在地上看一台泵。他没有回头，但他知道是你——他说话之前先把手上的油在裤子上擦干净，然后才站起来。
+
+    「我知道你要问什么。」
+
+    你说，那你就直接回答我。
+
+    「改表是从那年冬天开始的。那年之后，我们每年少两个。」
+
+    你问为什么是那年。
+
+    「因为那年我签过一次字。」
+
+    他把扳手放回工具箱，心不在焉地扣上。
+
+    「十一个。我是说，那年冬天死了十一个。名册上写的是病故，其实有四个是病故，七个是饿的。你应该知道为什么这不能写，写了船上就会陷入混乱，所以我签了字，病故。」
+
+    他抬眼看你。
+
+    「从那天起，我就知道数字可以改。改第一个的时候手会抖，改到第一百个就不抖了。你现在想的这件事，我二十年前就想过了，所以我今天不再解释给你听，我相信你已经知道了。」
+  interjects:
+    - skill: empathize
+      when: all[attr(soc) >= 5]
+      text: "他说「十一个」的时候没有停顿。他练过，练了二十年。"
+    - skill: research
+      when: all[attr(rea) >= 4]
+      text: "那年冬天，二十年前的冬天。名册第 44 页，那页被撕掉的地方。"
+  effects:
+    - addEvidence: K-09
+    - addEvidence: K-15
+    - setTrust: weiheng
+      delta: 1
+  auto:
+    next: d17_hub_01
+  logLine: "魏衡说：改表是从那年冬天开始的。"
+
+# ------------------------------------------------------------------ 找白零
+- id: d17_bailing_01
+  keyNode: true
+  speaker: bailing
+  text: |
+    白零在船尾，坐在一个倒扣的桶上。他手里没有木条，这是他第一次没有在画东西。
+
+    「你今天在舰桥待了很久。」
+
+    你问他怎么知道。
+
+    「你出来的时候手在抖。」他说，「从这个角度能看见舰桥的出口，我每天坐在这儿。」
+
+    你说他早就知道这些。
+
+    「三年前我就知道了。」他把两只手插进袖子里，「我只是没说而已。」
+
+    你问他为什么不说。
+
+    「因为说了就会有人死去。」他像在随口念着旧账，「你告诉全船，我们只有三十九点六，不是五十五。然后呢？然后有人会去抢库房，有人会被打死，有人会自己走进沙里。这些事我三年前就想过了，想到最后就决定闭上嘴。」
+
+    他抬头看着你。
+
+    「你终于知道了，那你之后打算怎么办。」
+  interjects:
+    - skill: empathize
+      when: all[attr(soc) >= 4]
+      text: "他把那句「会有人死」说得很轻。他不是真的不在意，是害怕。"
+  effects:
+    - addEvidence: K-23
+    - setTrust: bailing
+      delta: 1
+  auto:
+    next: d17_hub_01
+  logLine: "白零说：三年前我就知道了，我没说。"
+
+# ------------------------------------------------------------------ 找阿棠
+- id: d17_atong_01
+  keyNode: true
+  speaker: atong
+  text: |
+    阿棠在食堂，一个人坐一张桌，面前放着一盏没有点的灯，和一块布。
+
+    他看见你走过来，但是却没抬起头，只是 一块一块地擦那个灯罩，擦完一面翻过来擦另一面。灯罩是黄铜的，擦过的地方会亮一下，然后又暗回去。
+
+    「你算出来是多少。」他还是没有抬头。
+
+    你说，三十九点六。
+
+    「嗯。」
+
+    他继续擦。擦到最后，灯罩上有一道怎么也擦不掉的划痕，很细，从口沿往下两指长。他用拇指在那道划痕上按了很久。
+
+    「这道划痕是我弄的。第七年，那天晚上风大，我没挂稳，它掉在地上。」
+
+    你问他擦它做什么。
+
+    「因为它还在。」他终于把灯放下了，两只手放在膝盖上，「有些东西你擦不掉。擦不掉就天天擦一遍，擦到你不怕看见它为止。」
+  interjects:
+    - skill: empathize
+      when: all[attr(soc) >= 4]
+      text: "他不是在擦。他一直在等你说下一句，等你开口。"
+    - skill: intuit
+      when: all[attr(rea) >= 4]
+      text: "「擦到你不怕看见它为止」。他当然说的不是灯罩。"
+  effects:
+    - setTrust: atong
+      delta: 1
+  auto:
+    next: d17_hub_01
+  logLine: "阿棠擦了一晚上灯罩。上面有一道擦不掉的划痕，是他自己弄的。"
+
+# ------------------------------------------------------------------ 食堂
+- id: d17_galley_01
+  speaker: null
+  text: |
+    食堂里有人在算什么东西。
+
+    桌上摆着一排小石子，那个人把石子一颗一颗往左推，推到没有地方推了，就把石子收起来重新开始。他推得很慢，每推一颗都停一下。
+
+    旁边有两个人站着看他推，他们谁也没有说话。
+
+    勺子碰碗的声音也没有了。平时这个点总有一两个人在吃剩下的东西，今天没有了。
+  interjects:
+    - skill: reckon
+      when: all[attr(rea) >= 3]
+      text: "他在算自己能喝几天水。算出来是十九天，比魏衡说的少两天。"
+    - skill: empathize
+      when: all[attr(soc) >= 4]
+      text: "那两个站着的人在等他算出来。"
+  effects:
+    - adjust: { what: hope, value: -1 }
+  auto:
+    next: d17_hub_01
+
+# ------------------------------------------------------------------ 夜间固定
+- id: d17_night_01
+  keyNode: true
+  speaker: null
+  text: |
+    晚上阿棠来敲门。
+
+    你打开了门，不过他站在门外，没有要进来的意思。他看着手里那盏灯，灯是点着的——这是二十年来他第一次在晚上把它从钩子上取下来。
+
+    「你算出来是多少。」
+
+    你说了。
+
+    他点点头，把灯举高了一点，照了照你的脸，然后放下来。
+
+    他转身走了。走到走廊尽头他停了一下，似乎想回头，但只是把手里的灯换到另一只手上，然后继续走。
+
+    灯的光在走廊里晃。你站在门口看着，一直到那个光拐弯，消失。
+  interjects:
+    - skill: intuit
+      when: all[attr(obs) >= 4]
+      text: "他没有惊讶。他早就知道。他今天来，只是想知道你知不知道。"
+  auto:
+    next: d18_galley_01
+  logLine: "第 17 天结束。阿棠提着灯来问了一次，然后走了。"

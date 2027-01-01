@@ -1,0 +1,627 @@
+# ============================================================================
+# tuning.yaml —— 《同舟》唯一数值真相源（《规范》§4.9）
+# 规则：代码里禁止出现字面量数值（0/1 除外）。散文里的数字是引用，冲突以本文件为准。
+# 改动必须走 `tune: <name> <old>→<new> <理由>` 的 commit，`tuning:guard` 会校验。
+# ============================================================================
+meta:
+  version: 1
+  schemaVersion: 1
+  owner: 系统策划
+  note: "所有 min/max 是允许区间，超出区间 `tuning:guard` 报错。"
+
+# ---------------------------------------------------------------- 属性与技能
+attr:
+  alloc:
+    name: attr.alloc.total
+    value: 12
+    unit: 点
+    min: 10
+    max: 16
+    desc: "创建期可分配的总点数"
+    basis: "04 §4.1.2；极端 build 需要足够点数学满一项"
+  per_attr_min:
+    name: attr.per_attr_min
+    value: 1
+    unit: 点
+    min: 0
+    max: 2
+    desc: "单属性下限"
+    basis: "避免 0 值导致整组技能闭嘴，玩家失去信息"
+  per_attr_max:
+    name: attr.per_attr_max
+    value: 6
+    unit: 点
+    min: 4
+    max: 8
+    desc: "单属性上限"
+    basis: "6 + 2 技能上限 = 8，d6 双骰最高 20，够到 DC 16"
+  skill_cap_bonus:
+    name: attr.skill_cap_bonus
+    value: 2
+    unit: 点
+    min: 1
+    max: 3
+    desc: "技能上限 = 属性值 + 本值"
+    basis: "全程最多 +3 成长，留出升级空间"
+  signature_bonus:
+    name: attr.signature_bonus
+    value: 1
+    unit: 点
+    min: 1
+    max: 2
+    desc: "签名技能创建期加成，并提高该技能上限 1"
+    basis: "极端 build 需要专属内容"
+
+# ---------------------------------------------------------------- 检定
+check:
+  dice:
+    name: check.dice
+    value: "2d6"
+    unit: —
+    min: null
+    max: null
+    desc: "检定骰制；修正来源 ≤ 4"
+    basis: "04 §4.2.1；2d6 的钟形分布让中间档有意义"
+  dc:
+    name: check.dc
+    value: { easy: 8, normal: 10, hard: 12, veryHard: 14, extreme: 16 }
+    unit: DC
+    min: 6
+    max: 16
+    desc: "五档 DC（DC 6 保留给叙事性自动通过，不掷骰）"
+    basis: "ADR-0008：6 与 8 的成功率差 8.4pp < 10pp，合并"
+  red_ratio:
+    name: check.red_ratio
+    value: 0.15
+    unit: 比例
+    min: 0.10
+    max: 0.20
+    desc: "红检定占全量检定的比例"
+    basis: "《规范》4.2；超过 25% 会让玩家觉得处处是死路"
+  retry_max:
+    name: check.retry_max
+    value: 3
+    unit: 次
+    min: 1
+    max: 5
+    desc: "白检定重试上限；超限转红"
+    basis: "04 §4.2.6"
+  retry_cost_slot:
+    name: check.retry_cost_slot
+    value: 1
+    unit: 时段
+    min: 1
+    max: 2
+    desc: "每次重试消耗的时段"
+    basis: "重试必须有代价，否则等于必过"
+  extreme_white_forbidden:
+    name: check.extreme_white_forbidden
+    value: true
+    unit: bool
+    min: null
+    max: null
+    desc: "白检定不得使用 DC 16"
+    basis: "必过的不该是骰子，该是叙事；极难只给一次性抉择"
+  success_band:
+    name: check.success_band
+    value: [0.30, 0.90]
+    unit: 比例
+    min: 0.20
+    max: 0.95
+    desc: "任意检定的期望成功率必须落在此区间"
+    basis: ">0.90 等于必过，<0.30 等于劝退（sim:checks 会标 ⚠）"
+  fail_text_ratio:
+    name: check.fail_text_ratio
+    value: 0.5
+    unit: 比例
+    min: 0.5
+    max: 1.0
+    desc: "onFail 节点字数 ≥ onSuccess 的此比例"
+    basis: "P3 支柱：失败必须产出事实"
+
+# ---------------------------------------------------------------- 双资源
+res:
+  health_max_formula:
+    name: res.health_max_formula
+    value: "endure * 2"
+    unit: 点
+    min: null
+    max: null
+    desc: "体力上限 = 耐力技能 × 2"
+    basis: "04 §4.3.3；让『熬』这个技能同时决定上限与用法"
+  nerves_max_formula:
+    name: res.nerves_max_formula
+    value: "composure * 2"
+    unit: 点
+    min: null
+    max: null
+    desc: "心神上限 = 定力技能 × 2"
+    basis: "同上"
+  res_min:
+    name: res.min
+    value: -3
+    unit: 点
+    min: -5
+    max: -1
+    desc: "状态可跌到的最小值（<0 即终局）"
+    basis: "留一点缓冲，让玩家看到 -1 而不是直接跳终局"
+  warning_1:
+    name: res.warning_1
+    value: 0.25
+    unit: 比例
+    min: 0.2
+    max: 0.3
+    desc: "第一条预警（线开始闪）"
+    basis: "阶梯预警，不许无预警即死"
+  warning_2:
+    name: res.warning_2
+    value: 0.10
+    unit: 比例
+    min: 0.05
+    max: 0.15
+    desc: "第二条预警（屏幕压暗 + 提示剩余行动）"
+    basis: "同上"
+  recovery_food:
+    name: res.recovery_food
+    value: 1
+    unit: 点/餐
+    min: 1
+    max: 2
+    desc: "吃一顿饭回复体力"
+    basis: "04 §4.3.5"
+  recovery_sleep:
+    name: res.recovery_sleep
+    value: 1
+    unit: 点/时段
+    min: 1
+    max: 2
+    desc: "睡一个时段回复体力与心神各 1"
+    basis: "同上"
+  humanity_start:
+    name: res.humanity_start
+    value: 6
+    unit: 点
+    min: 0
+    max: 10
+    desc: "人性初值（0–10）"
+    basis: "04 §4.3.4"
+  hope_start:
+    name: res.hope_start
+    value: 6
+    unit: 点
+    min: 0
+    max: 10
+    desc: "希望初值（0–10）"
+    basis: "同上"
+  soft_recover_cap:
+    name: res.soft_recover_cap
+    value: 3
+    unit: 次
+    min: 1
+    max: 5
+    desc: "人性/希望全程可回复次数上限"
+    basis: "它们不是资源：你好不了。这是全作最冷的一条规则。"
+
+# ---------------------------------------------------------------- 双层库存（核心）
+stock:
+  bias:
+    name: stock.bias
+    value: 0.72
+    unit: 倍
+    min: 0.60
+    max: 0.85
+    desc: "真实值 = 显示值 × bias"
+    basis: "ADR-0003；0.72 让『少了 28%』既肉疼又不至于第 16 天就崩"
+  display_round:
+    name: stock.display_round
+    value: round
+    unit: —
+    min: null
+    max: null
+    desc: "显示值 = round(real / bias)"
+    basis: "04 §4.3.2"
+  initial_shown:            # 玩家看到的初值
+    name: stock.initial_shown
+    value: { water: 55, food: 81, med: 28, fuel: 62, oxygen: 97 }
+    unit: 份
+    min: 0
+    max: 200
+    desc: "五项库存的显示初值"
+    basis: "玩家第一眼看到的数"
+  initial_real:             # = initial_shown × bias，构建期计算
+    name: stock.initial_real
+    value: { water: 39.6, food: 58.32, med: 20.16, fuel: 44.64, oxygen: 69.84 }
+    unit: 份
+    min: 0
+    max: 200
+    desc: "五项库存的真实初值"
+    basis: "= initial_shown × bias（脚本校验，不许手改）"
+  drain:                    # 每天晨间扣减（真实值）
+    name: stock.drain
+    value: { water: 4, food: 4, med: 1, fuel: 3, oxygen: 2 }
+    unit: 份/天
+    min: 0
+    max: 10
+    desc: "50 人规模的日耗"
+    basis: "04 §4.3.2"
+  dome_bonus:
+    name: stock.dome_bonus
+    value: 3
+    unit: 份/天
+    min: 0
+    max: 5
+    desc: "穹顶维护后每日补氧"
+    basis: "规则 W-3"
+  dome_penalty:
+    name: stock.dome_penalty
+    value: 5
+    unit: 份/天
+    min: 3
+    max: 8
+    desc: "不维护时的氧耗"
+    basis: "规则 W-3"
+  lamp_cost:
+    name: stock.lamp_cost
+    value: 1
+    unit: 份/天
+    min: 0
+    max: 3
+    desc: "船头灯每日耗油"
+    basis: "规则 W-4"
+  shadow_unlock_day:
+    name: stock.shadow_unlock_day
+    value: 11
+    unit: 天
+    min: 9
+    max: 13
+    desc: "阴影层可读的最早天数"
+    basis: "D11 是全篇最安静的一天"
+  real_unlock_evidence:
+    name: stock.real_unlock_evidence
+    value: "K-14"
+    unit: —
+    min: null
+    max: null
+    desc: "真实层解锁所需知识"
+    basis: "04 §4.3.2"
+
+# ---------------------------------------------------------------- 时间
+time:
+  slots:
+    name: time.slots
+    value: [morning, noon, dusk, night]
+    unit: —
+    min: 3
+    max: 4
+    desc: "一天四个时段 = 四个行动点"
+    basis: "01 §1.1『4 行动点』与《规范》4.5『天×时段』的统一"
+  days:
+    name: time.days
+    value: 20
+    unit: 天
+    min: 14
+    max: 30
+    desc: "全篇天数"
+    basis: "02 §2.1"
+  total_actions:
+    name: time.total_actions
+    value: 80
+    unit: 次
+    min: 56
+    max: 120
+    desc: "= slots × days"
+    basis: "玩家注定看不完，制造取舍"
+  move_cost:
+    name: time.move_cost
+    value: 0
+    unit: 时段
+    min: 0
+    max: 0
+    desc: "相邻地点移动免费"
+    basis: "02 §2.1.6；保证探索感"
+  crisis_day:
+    name: time.crisis_day
+    value: 13
+    unit: 天
+    min: 10
+    max: 15
+    desc: "沙里 30 人出现"
+    basis: "01 §1.1"
+  rule_expire_day:
+    name: time.rule_expire_day
+    value: 16
+    unit: 天
+    min: 14
+    max: 18
+    desc: "临时配给规则到期"
+    basis: "05 §附录 D"
+  truth_day:
+    name: time.truth_day
+    value: 17
+    unit: 天
+    min: 15
+    max: 18
+    desc: "真实库存可见"
+    basis: "04 §4.3.2"
+  shortest_path_budget:
+    name: time.shortest_path_budget
+    value: 74
+    unit: 时段
+    min: 60
+    max: 80
+    desc: "任一结局所需的最少时段上限"
+    basis: "留 6 个时段的余量给随机探索"
+
+# ---------------------------------------------------------------- 成长
+growth:
+  xp_formula:
+    name: growth.xp_formula
+    value: "20 + 15 * n"
+    unit: XP
+    min: null
+    max: null
+    desc: "第 n 级所需经验"
+    basis: "04 §4.4.1"
+  xp_source:
+    name: growth.xp_source
+    value: { subplot_node: 3, first_evidence: 2, check_failed: 1, allocation: 1 }
+    unit: XP
+    min: 0
+    max: 5
+    desc: "经验来源（**失败给经验**）"
+    basis: "P3：失败产出事实，也产出成长"
+  max_upgrades:
+    name: growth.max_upgrades
+    value: 4
+    unit: 次
+    min: 2
+    max: 6
+    desc: "全程可升级次数"
+    basis: "与 attr.skill_cap_bonus=2 对齐，避免数值膨胀"
+  slots_initial:
+    name: growth.slots_initial
+    value: 2
+    unit: 个
+    min: 1
+    max: 3
+    desc: "成见槽位初值"
+    basis: "04 §4.4.1"
+  slots_unlock:
+    name: growth.slots_unlock
+    value: [8, 15]
+    unit: 天
+    min: null
+    max: null
+    desc: "第 8 天与第 15 天各 +1 槽"
+    basis: "与剧情两个转折对齐"
+  prejudice_hours:
+    name: growth.prejudice_hours
+    value: [2, 4]
+    unit: 时段
+    min: 2
+    max: 5
+    desc: "内化耗时区间"
+    basis: "内化必须占时段，否则等于白拿加成"
+
+# ---------------------------------------------------------------- 经济
+econ:
+  water_ticket_per_day:
+    name: econ.water_ticket_per_day
+    value: 1
+    unit: 张/天
+    min: 0
+    max: 2
+    desc: "每日值班收入"
+    basis: "02 §2.4.3"
+  fuel_ticket_per_subplot:
+    name: econ.fuel_ticket_per_subplot
+    value: 1
+    unit: 张
+    min: 0
+    max: 2
+    desc: "每完成一个支线节"
+    basis: "同上"
+  med_slip_per_subplot:
+    name: econ.med_slip_per_subplot
+    value: 1
+    unit: 张
+    min: 0
+    max: 2
+    desc: "每完成一个支线节（二选一）"
+    basis: "同上"
+  pass_cost:
+    name: econ.pass_cost
+    value: 5
+    unit: 张水票
+    min: 3
+    max: 8
+    desc: "通行牌价格"
+    basis: "02 §2.1.5"
+  food_self_daily:
+    name: econ.food_self_daily
+    value: 2
+    unit: 份
+    min: 0
+    max: 3
+    desc: "主角自己的每日口粮（可省）"
+    basis: "省口粮 = 希望 −1/天，但能多撑 3 天"
+  worst_bankrupt_day:
+    name: econ.worst_bankrupt_day
+    value: 9
+    unit: 天
+    min: 7
+    max: 12
+    desc: "全程不赚钱的破产日（sim:resources 校验）"
+    basis: "太早会劝退，太晚没有压力"
+
+# ---------------------------------------------------------------- 人口
+pop:
+  ship:
+    name: pop.ship
+    value: 50
+    unit: 人
+    min: 40
+    max: 60
+    desc: "方舟人口"
+    basis: "哈丁《救生艇伦理学》原文数字"
+  outside:
+    name: pop.outside
+    value: 30
+    unit: 人
+    min: 20
+    max: 40
+    desc: "沙里的人数"
+    basis: "01 §1.1；只有一个数字，让玩家没法用算术逃掉"
+  seats:
+    name: pop.seats
+    value: 10
+    unit: 位
+    min: 8
+    max: 12
+    desc: "安全余量可容纳的人数"
+    basis: "同上（哈丁原文也是 10）"
+  fail_threshold:
+    name: pop.fail_threshold
+    value: 26
+    unit: 人
+    min: 20
+    max: 30
+    desc: "存活低于此数立即触发 F5"
+    basis: "『超过一半死亡』的精确化：50 − 24 = 26"
+
+# ---------------------------------------------------------------- 内心声音
+voice:
+  max_per_node:
+    name: voice.max_per_node
+    value: 3
+    unit: 条
+    min: 1
+    max: 4
+    desc: "每节点最多几条插话"
+    basis: "03 §3.4.2"
+  max_len:
+    name: voice.max_len
+    value: 40
+    unit: 字
+    min: 30
+    max: 60
+    desc: "单条插话字数上限"
+    basis: "同上"
+  no_repeat_gap:
+    name: voice.no_repeat_gap
+    value: 2
+    unit: 节点
+    min: 1
+    max: 4
+    desc: "同一技能连续 N 节点不得再插"
+    basis: "同上"
+  misread_chance:
+    name: voice.misread_chance
+    value: 0.5
+    unit: 概率
+    min: 0.3
+    max: 0.7
+    desc: "技能值 = 1 时说错的概率"
+    basis: "03 §3.4.3；这决定了本作不是攻略"
+
+# ---------------------------------------------------------------- 探索层（v1.1）
+explore:
+  tile_px:
+    name: explore.tile_px
+    value: 32
+    unit: px
+    min: 16
+    max: 48
+    desc: "瓦片边长"
+    basis: "1600 宽窗口下 3 倍缩放"
+  room_w:
+    name: explore.room_w
+    value: 20
+    unit: 格
+    min: 12
+    max: 32
+    desc: "房间宽"
+    basis: "单屏无滚动"
+  room_h:
+    name: explore.room_h
+    value: 13
+    unit: 格
+    min: 9
+    max: 24
+    desc: "房间高"
+    basis: "同上"
+  zoom:
+    name: explore.zoom
+    value: 3
+    unit: 倍
+    min: 2
+    max: 4
+    desc: "渲染缩放，image-rendering: pixelated"
+    basis: "像素风必须有整数倍缩放，否则糊"
+  move_cost:
+    name: explore.move_cost
+    value: 0
+    unit: 时段
+    min: 0
+    max: 0
+    desc: "走动不耗时段"
+    basis: "让『看』免费，让『问』昂贵"
+  interact_cost:
+    name: explore.interact_cost
+    value: 1
+    unit: 时段
+    min: 1
+    max: 2
+    desc: "深入交互耗时段"
+    basis: "与 time.slots=4 咬合"
+  walk_speed:
+    name: explore.walk_speed
+    value: 96
+    unit: px/秒
+    min: 64
+    max: 160
+    desc: "移动速度（逻辑像素）"
+    basis: "走完一屏约 6.7 秒，不烦"
+  interact_radius:
+    name: explore.interact_radius
+    value: 1.4
+    unit: 格
+    min: 1.0
+    max: 2.0
+    desc: "靠近判定半径"
+    basis: "一格半，玩家不用对得很准"
+  player_px:
+    name: explore.player_px
+    value: [16, 24]
+    unit: px
+    min: null
+    max: null
+    desc: "角色碰撞盒与绘制尺寸"
+    basis: "半格宽，一格高，不会卡住门"
+
+# ---------------------------------------------------------------- 结局
+end:
+  count_ending:
+    name: end.count_ending
+    value: 3
+    unit: 个
+    min: 1
+    max: 3
+    desc: "结局数（《规范》上限 3）"
+    basis: "05 §5.5"
+  count_failure:
+    name: end.count_failure
+    value: 5
+    unit: 个
+    min: 1
+    max: 8
+    desc: "失败态数（不计入结局预算）"
+    basis: "同上"
+  priority:
+    name: end.priority
+    value: [F1, F2, F3, F4, F5, END_A, END_B, END_C]
+    unit: —
+    min: null
+    max: null
+    desc: "判定顺序（写死）"
+    basis: "失败态优先于结局，且当场触发，不等第 20 天"
