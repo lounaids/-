@@ -1,0 +1,141 @@
+# ============================================================================
+# 角色卡（15 项全填）
+# 改台词前先读 voice 字段：它不是"性格描述"，是一句可执行规范。
+# ============================================================================
+schemaVersion: 1
+characters:
+
+- id: atong
+  name: 阿棠
+  role: 守夜人 + 值班房抄录（唯一常驻的值班房代表）
+  institution: watch_dept
+  motive: debt
+  livelihood: "值班房的一份口粮 + 替博士抄表的一份加班。断粮条件 = 博士的账不再需要抄（那天已经来了，他还是每天抄）。"
+  want: "把那二十年抄完，然后在最后一页写上『结清』。"
+  fear: "博士留给他的那句『够了』。"
+  knows: [K-02, K-06, K-15, K-16, K-17]
+  liesAbout:
+    evidence: K-15
+    afterTrust: 6
+  wontSay: "任何关于二十年前那 11 个人的话（规矩 R2）"
+  voice: "两层，判据是他有没有用问号。①日常/打趣：会反问、会打趣，句子可以长——他见过二十年人来人往，把话折成问句，既是给你台阶也是给自己台阶；问完会停一下，他是真的要听你回答。②执行/责任/底线：立刻收住，只剩短句和事实，一个字都不多给。不主动提人名；用『上头』指代机构；从无感叹号；从不替玩家做决定。"
+  schedule:
+    morning: deck
+    noon: galley
+    dusk: deck
+    night: galley
+  trust: { start: 3, min: 0, max: 8 }
+  banned: [牺牲, 必然, 没办法, 义]
+
+- id: weiheng
+  name: 魏衡
+  role: 配给官（船务代表）。管配给单、管油票、管"不行"这个字
+  institution: engine_dept
+  motive: fear
+  livelihood: "船务的配给权（等于全船的账）。断粮条件 = 没有人再认他的配给单。"
+  want: "一个『这一次没有人饿死』的冬天。"
+  fear: "那本他亲手发出去的账。那是他唯一做对过的证据。"
+  knows: [K-09, K-14, K-15, K-18]
+  liesAbout:
+    evidence: K-09
+    afterTrust: 6
+  wontSay: "任何关于『二十年前谁签的字』的话（他签的）"
+  voice: "句子完整、克制、不容置疑；只说陈述句，不问问题；用『我们』而不是『我』"
+  schedule:
+    morning: engine
+    noon: galley
+    dusk: engine
+    night: ward
+  trust: { start: 2, min: 0, max: 7 }
+  banned: [也许, 希望, 值得, 大概]
+
+- id: xingshan
+  name: 邢山
+  role: 安保官 + 底舱实际控制者
+  institution: hold_dept
+  motive: habit
+  livelihood: "底舱的秩序（23 个人听他的）。断粮条件 = 底舱的人不再需要他保护。"
+  want: "让底舱那 23 个人里，至少有一个『上去过』。"
+  fear: "他的位置。没有位置，他就只是一个底舱出生的人。"
+  knows: [K-07, K-09]
+  liesAbout:
+    evidence: K-07
+    afterTrust: 5
+  wontSay: "任何关于『他为什么一直不上去』的话（他自己也不知道）"
+  voice: "直接、有力、有感染力；用『我们』而不是『你』；从不解释理由，只给结论"
+  schedule:
+    morning: hold
+    noon: galley
+    dusk: hold
+    night: deck
+  trust: { start: 1, min: 0, max: 7 }
+  banned: [公平, 应该, 道德]
+
+- id: bailing
+  name: 白零
+  role: 底舱的写字人（替人画像、写信、念信，无编制）
+  institution: hold_dept
+  motive: livelihood
+  livelihood: "替底舱的人写东西换口粮。断粮条件 = 没有人再需要写东西（第 18 天后会真的发生）。"
+  want: "一张能画完的画。他所有的画都没画完。"
+  fear: "他的笔。"
+  knows: [K-04, K-12, K-13, K-22, K-23]
+  liesAbout:
+    evidence: K-23
+    afterTrust: 5
+  wontSay: "『我早就知道』。这是他最不愿意承认的四个字。"
+  voice: "尖刻、短句、只下判断不解释；从不用问句（他不等人回答）；从不长篇大论（『讲道理的人都在撒谎』）"
+  schedule:
+    morning: hold
+    noon: galley
+    dusk: dome
+    night: hold
+  trust: { start: 0, min: 0, max: 8 }
+  banned: [意义, 真相, 命运]
+
+- id: doctor
+  name: 博士
+  full_name: 方既明
+  role: 前授权人。游戏开始时已死三天。只以手记与录音出现。
+  institution: watch_dept
+  motive: null
+  livelihood: "已经不吃饭了。他留了八页手记和两段录音。"
+  want: "（不可知-2）"
+  fear: "（不可知-2）"
+  knows: [全部]
+  liesAbout: null
+  wontSay: "他不解释。他只留记录。"
+  voice: "第二人称；只写操作与判断，从不写情绪；句子比任何人都短"
+  schedule: {}
+  trust: { start: 0, min: 0, max: 0 }
+  banned: [爱, 伟大, 深情]
+
+# ------------------------------------------------------------------ 一次性 NPC
+one_off:
+  - id: elder_ru
+    name: 儒家长者
+    institution: ward_dept
+    motive: habit
+    line: "己所不欲，勿施于人。"
+    appears: [d14_ward_01, d14_ward_02, d14_ward_03]
+  - id: gardener
+    name: 园丁
+    institution: dome
+    motive: habit
+    line: "我不救任何人。氧气是我种的。"
+  - id: child_hold
+    name: 底舱的孩子
+    institution: hold_dept
+    motive: null
+    line: "你也是被捡回来的吗？"
+  - id: voice_sand
+    name: 沙里的人
+    institution: null
+    motive: null
+    line: "你们船上，还有位置吗？"
+    appears: [d13_deck_01, d13_gate_02]
+  - id: the_29th
+    name: 第29个
+    institution: null
+    motive: null
+    line: "（他的名字，第 19 天才说）"

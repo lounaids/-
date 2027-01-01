@@ -1,0 +1,13 @@
+schemaVersion: 1
+day: 19
+nodes:
+- id: d19_x_load_fallback
+  gate: 'not(all[knows(K-20),knows(K-21)])'
+  keyNode: true
+  speaker: atong
+  text: |
+    阿棠敲了一下门，把一块切好的木板搁在门外。正面画的是肋架，背面分三栏写着三十、十八、八。他领你去看库房里那几袋砝码，哪一袋该压哪根梁，都用同一支粉笔画过。
+
+    「这艘船底下是沙。要拆，只能从还托得住的地方动手。」他说完把手松开，让木板靠在门上。你抬起来以后，才看见最后一栏底下还有昨晚划出的切线。
+  knowledge: [K-20, K-21]
+  auto: { next: d20_deck_01 }

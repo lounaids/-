@@ -1,0 +1,22 @@
+# ============================================================================
+# L3 世界声音：走到附近才浮现的地图气泡（虚线框 = 这不是人说的）
+# x / y 是剖面舞台的格子坐标（列 0–19，行 0–12）；地面行 10，上层走廊行 4。
+# radius 单位是格；once: true 表示每个篇章只浮现一次。
+# 字数 ≤40，禁用词与插话同一套 lint。
+# ============================================================================
+schemaVersion: 1
+voices:
+  - { room: galley, x: 15, y: 10, radius: 2.2, once: true, text: 墙里的水管响了一声，是底下有人拧开了阀门。 }
+  - { room: galley, x: 11, y: 4, radius: 2.2, once: true, text: 黑板槽里积着粉笔灰，最底下那层是好几年前的。 }
+  - { room: deck, x: 4, y: 10, radius: 2.2, once: true, text: 风从船头过来，带着沙，打在铁皮上一阵一阵地响。 }
+  - { room: deck, x: 10, y: 10, radius: 2.2, once: true, text: 灯杆被晒得发烫，扶上去之前要先拿袖口垫一下。 }
+  - { room: bridge, x: 15, y: 10, radius: 2.2, once: true, text: 显示板的电流声很细，要走到跟前才听得见。 }
+  - { room: bridge, x: 6, y: 10, radius: 2.2, once: true, text: 五扇窗外是同一片沙，看久了分不出哪扇是哪扇。 }
+  - { room: engine, x: 9, y: 10, radius: 2.2, once: true, text: 机组的嗡鸣从脚底传上来，站久了膝盖跟着发麻。 }
+  - { room: engine, x: 4, y: 10, radius: 2.2, once: true, text: 开着膛的那台机组里有一股焦味，是线皮烧过的味道。 }
+  - { room: ward, x: 10, y: 10, radius: 2.2, once: true, text: 透析机每滴一下，旁边的隔帘就跟着晃一下。 }
+  - { room: ward, x: 16, y: 10, radius: 2.2, once: true, text: 盖着白单的那两张床，过道上没有人往那边走。 }
+  - { room: hold, x: 12, y: 8, radius: 2.2, once: true, text: 底下有东西在走。不是水。 }
+  - { room: hold, x: 8, y: 4, radius: 2.2, once: true, text: 上层木铺潮得发软，手按上去会留下一个印子。 }
+  - { room: dome, x: 12, y: 10, radius: 2.2, once: true, text: 湿土的味道很重，全船只有这里闻得到泥。 }
+  - { room: dome, x: 5, y: 4, radius: 2.2, once: true, text: 水泵隔一会儿就咳一声，停半拍，然后接着转。 }

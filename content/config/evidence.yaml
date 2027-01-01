@@ -1,0 +1,150 @@
+# ============================================================================
+# 物证表（02-world §2.3）
+# 规则：每个 event ≥2 件物证；至少 1 件会随时间改变；knows() 的实参用这里的 id。
+# ============================================================================
+schemaVersion: 1
+
+events:
+  - id: H-1
+    name: 海水漫过所有大陆
+    when: 37 年前
+    evidence: [E-01, E-02]
+  - id: H-2
+    name: 方舟在水上漂了十四年
+    when: 37→23 年前
+    evidence: [E-03, E-04]
+  - id: H-3
+    name: 海退，方舟搁浅
+    when: 23 年前
+    evidence: [E-05, E-06]
+  - id: H-4
+    name: 第一次配给危机（61 人 → 50 人）
+    when: 20 年前
+    evidence: [E-07, E-08]
+  - id: H-5
+    name: 博士开始伪造库存数据
+    when: 20 年前至今
+    evidence: [E-09, E-10]
+  - id: H-6
+    name: 博士坚持不关船头灯
+    when: 20 年前至今
+    evidence: [E-11, E-12]
+  - id: H-7
+    name: 博士独自下潜勘测，未归
+    when: 20 天前
+    evidence: [E-13, E-14]
+
+# ------------------------------------------------------------------ 物证
+evidence:
+
+  - id: E-01
+    name: 露出沙面的楼顶
+    location: deck
+    knowledge: K-01
+    discover: { requires: null }
+    time_change: { after_slot: dusk, hidden: true }   # 黄昏起风后看不见
+    desc: "沙里有一排方的东西，间距一样。风小的时候能数出七个。"
+
+  - id: E-02
+    name: 沙里的货轮锚
+    location: deck
+    knowledge: null
+    discover: { requires: skill(sight)>=3 }
+    time_change: null
+    desc: "半个锚在沙外面。链子还在，往沙里走。"
+
+  - id: E-03
+    name: 船底藤壶层
+    location: hold
+    knowledge: K-06
+    discover: { requires: skill(discern)>=3 }
+    time_change: null
+    desc: "底舱外侧有三指厚的一层白壳。现在离水面十二米。"
+
+  - id: E-04
+    name: 旧航海日志
+    location: bridge
+    knowledge: K-13
+    discover: { requires: skill(research)>=3 }
+    time_change: null
+    desc: "记到第十四年的第九个月。最后一页写着：水退了。"
+
+  - id: E-05
+    name: 龙骨周围的沙层
+    location: hold
+    knowledge: K-06
+    discover: { requires: skill(discern)>=3 }
+    time_change: null
+    desc: "沙分三层，颜色不一样。每年积一层，一层大概两指。"
+
+  - id: E-06
+    name: 复原日铭牌
+    location: deck
+    knowledge: null
+    discover: { requires: null }
+    time_change: null
+    desc: "铸在舷侧的铜牌，字被磨平了一半。还能认出四个数字。"
+
+  - id: E-07
+    name: 名册缺页
+    location: hold
+    knowledge: K-10
+    discover: { requires: skill(discern)>=3 }
+    time_change: { after_day: 14, condition: flag(ledger_rebound), dc_penalty: 2 }
+    desc: "第 44 页到第 45 页被撕掉。撕口朝左，撕的时候书是合着的。"
+
+  - id: E-08
+    name: 无名纪念牌
+    location: galley
+    knowledge: K-09
+    discover: { requires: null }
+    time_change: null
+    desc: "一块手掌大的铁片，钉在墙上，上面没有字。钉得很正。"
+
+  - id: E-09
+    name: 双层账本
+    location: engine
+    knowledge: K-14
+    discover: { requires: skill(research)>=4 }
+    time_change: null
+    desc: "二十捆，每捆两张。上面那张是五十五，下面那张是三十九点六。两种笔迹。"
+
+  - id: E-10
+    name: 显示板不接传感器
+    location: bridge
+    knowledge: K-04
+    discover: { requires: skill(dismantle)>=3 }
+    time_change: null
+    desc: "面板后面只有一根电源线。没有信号线。它不读数，它只显示。"
+
+  - id: E-11
+    name: 灯的电耗签字本
+    location: deck
+    knowledge: K-16
+    discover: { requires: skill(research)>=3 }
+    time_change: null
+    desc: "每天一条，一天不落。签名的字迹二十年没变，只有后面的笔画越来越轻。"
+
+  - id: E-12
+    name: 无线电值班表
+    location: bridge
+    knowledge: K-17
+    discover: { requires: skill(research)>=3 }
+    time_change: null
+    desc: "每夜呼叫三次。备注栏写着同一句：无应答，继续。"
+
+  - id: E-13
+    name: 勘测记录
+    location: bridge
+    knowledge: K-22
+    discover: { requires: skill(research)>=4 }
+    time_change: null
+    desc: "写到第 22 天。第 21 天那页有半句话，划掉了。"
+
+  - id: E-14
+    name: 潜水服
+    location: deck
+    knowledge: null
+    discover: { requires: null }
+    time_change: { after_day: 10, condition: flag(suit_moved), new_location: engine }
+    desc: "挂在气闸边的钩子上。氧气瓶是满的。"

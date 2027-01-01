@@ -1,0 +1,84 @@
+# ============================================================================
+# 检定实例（04-mechanics §4.2）
+# 规则：dcKey 只引用档位，不许手写 DC；onFail 目标节点必须存在且字数达标。
+# 白检定不得使用 extreme 档。
+# ============================================================================
+schemaVersion: 1
+checks:
+
+  - id: d13_count_sight
+    skill: sight
+    dcKey: easy
+    kind: white
+    retry: { max: 3 }
+    onSuccess: d13_deck_03
+    onFail: d13_deck_04
+    note: "数清沙里的人。失败也给 K-02，但多给一条『往北的脚印』。"
+
+  - id: d14_ward_steady_red
+    skill: steady
+    dcKey: veryHard
+    kind: red
+    onSuccess: d14_ward_02
+    onFail: d14_ward_03
+    note: "三个病人全救。一次性，失败三人全死。"
+
+  - id: d14_deck_empathize_red
+    skill: empathize
+    dcKey: hard
+    kind: red
+    onSuccess: d14_deck_05
+    onFail: d14_deck_04
+    note: "走出去听清沙里的喊声。失败给你 K-06（沙塌了一层）。"
+
+  - id: d18_bailing_empathize
+    skill: empathize
+    dcKey: hard
+    kind: white
+    retry: { max: 2 }
+    onSuccess: d18_bailing_02
+    onFail: d18_bailing_03
+    note: "把白零逼到说出真话。失败他反而刺你一句。"
+
+  - id: d19_calc_reckon
+    skill: reckon
+    dcKey: hard
+    kind: white
+    retry: { max: 2 }
+    onSuccess: d19_calc_02
+    onFail: d19_calc_03
+    note: "算拆船。失败拿不到 K-20，第 20 天的『拆』选项不出现。"
+
+  - id: d19_load_steady
+    skill: steady
+    dcKey: hard
+    kind: white
+    retry: { max: 2 }
+    onSuccess: d19_load_02
+    onFail: d19_load_03
+    note: "承重试验。成功 30/18/8，失败 8/4。"
+
+  - id: d19_approach_endure
+    skill: endure
+    dcKey: normal
+    kind: white
+    retry: { max: 1 }
+    onSuccess: d19_meet_02
+    onFail: d19_meet_03
+    note: "走到陈有面前。成功拿到 K-13（往北两天沙变硬）。"
+
+  - id: d20_cut_steady_red
+    skill: steady
+    dcKey: veryHard
+    kind: red
+    onSuccess: end_a_01
+    onFail: d20_deck_07
+    note: "切开船尾。全作唯一一个直接通结局的检定。"
+
+# ------------------------------------------------------------------ 汇总（脚本核对）
+summary:
+  total: 8
+  red: 3            # d14_ward / d14_deck / d20_cut
+  white: 5
+  red_ratio: 0.375  # ⚠ 超过 25% 上限，08 §8.3 R3 会报警
+  note: "切片阶段红检定偏多是有意的（'一个决定只有一次机会'）。正式版需在 D2–D12 补足白检定，把全篇红占比压到 15%。"

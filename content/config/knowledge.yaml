@@ -1,0 +1,353 @@
+schemaVersion: 1
+coverage:
+  written_days:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 19
+  - 20
+  todo_days: []
+knowledge:
+- id: K-01
+  gate: true
+  fact: 按 50 人算，水够撑到第 20 天。这是真的，也是全部的谎。
+  requires: []
+  ending_entries:
+  - END_B
+  reveals_in:
+  - END_B
+  paths:
+  - node: d01_l2_twenty
+    kind: main
+    how: 饭桌前有人说明余量按多少人和多少天发
+  - node: d05_x_calendar
+    kind: last_resort
+    how: 机组值班夹里保存二十张日单
+  last_resort: d05_x_calendar
+- id: K-02
+  gate: true
+  fact: 沙里 30 人；余量 10 位；中间 20 个没地方去。
+  requires: []
+  reveals_in:
+  - END_A
+  - END_B
+  - END_C
+  paths:
+  - node: d13_deck_03
+    kind: main
+    how: 在栏杆处数出人数
+  - node: d13_deck_04
+    kind: fail
+    how: 看见走近的人和向北的脚印
+  - node: d13_deck_01
+    kind: last_resort
+    how: 甲板固定场说明人数和余量
+  last_resort: d13_deck_01
+- id: K-03
+  fact: 只有授权人签字的单子生效；博士没指定接班人
+  gate: false
+  requires: []
+  paths:
+  - node: d01_x_authority
+    kind: main
+    how: 签字夹页所印的授权流程和空栏
+  - node: d01_b_atang_enter
+    kind: alt
+    how: 阿棠解释博士没有回来和单据由谁接手
+- id: K-04
+  fact: 舰桥那块显示板不接任何传感器
+  gate: false
+  requires: []
+  paths:
+  - node: d10_manual
+    kind: main
+    how: 检修图能把线追到登记室
+  - node: d10_talk
+    kind: alt
+    how: 魏衡指明计量头和登记单的来路
+- id: K-05
+  gate: false
+  fact: 显示值和称重对不上（第一次裂缝）。
+  requires: []
+  reveals_in:
+  - END_C
+  paths:
+  - node: d17_x_glass
+    kind: main
+    how: 薄铜孔、刻线和称重表相互校核
+  - node: d17_ledger_01
+    kind: alt
+    how: 原始留底账与对外副本
+- id: K-06
+  gate: false
+  fact: 船一年陷深 6 厘米；船坐在一层软的东西上。
+  requires: []
+  reveals_in:
+  - END_A
+  - END_B
+  paths:
+  - node: d14_deck_04
+    kind: fail
+    how: 沙面塌陷，当场看见承托的软层
+  - node: d12_horizon
+    kind: alt
+    how: 凭外侧水尺历年刻度核对
+- id: K-07
+  gate: false
+  fact: 底舱名册 23 人，实际 26 人，配给只发 23 份。
+  requires: []
+  reveals_in:
+  - END_A
+  - END_B
+  paths:
+  - node: d13_night_04
+    kind: main
+    how: 邢山自己说名册和实际人头
+  - node: d04_x_cups
+    kind: alt
+    how: 名册副抄单与锅炉后的杯绳
+- id: K-08
+  fact: 氧气靠 3 个人每天维护
+  gate: false
+  requires: []
+  paths:
+  - node: d06_tags
+    kind: main
+    how: 历次交接表的三道工序与签名
+  - node: d06_filter
+    kind: alt
+    how: 滤筒支架标出的三个位置
+- id: K-09
+  gate: false
+  fact: 二十年前那次危机死了 11 人（对外称病故）。
+  requires: []
+  reveals_in:
+  - END_B
+  - END_C
+  paths:
+  - node: d07_history
+    kind: main
+    how: 带病故章的十一张病历
+  - node: d13_night_03
+    kind: alt
+    how: 当年的记账人口述
+  - node: d17_weiheng_01
+    kind: alt
+    how: 改表人员回忆
+- id: K-10
+  fact: 那 11 个名字被划掉，划线的笔不是同一个人
+  gate: false
+  requires: []
+  paths:
+  - node: d09_ink
+    kind: main
+    how: 名册中两种划线与试墨纸
+  - node: d18_x_ink
+    kind: alt
+    how: 账箱所存吸墨页对齐两份线段
+- id: K-11
+  gate: false
+  fact: 划线的墨和博士手记是同一种（两种笔迹，同一天）。
+  requires:
+  - K-09
+  reveals_in:
+  - END_A
+  paths:
+  - node: d17_ledger_01
+    kind: main
+    how: 两份同日凭证纸上的墨
+  - node: d18_box_01
+    kind: alt
+    how: 账箱里的原账复核
+- id: K-12
+  fact: 博士的勘测记录写到第 22 天
+  gate: false
+  requires: []
+  paths:
+  - node: d10_calendar
+    kind: main
+    how: 舷窗边夹着勘测手写页
+  - node: d12_cargo
+    kind: alt
+    how: 补给人员带回带登记章的抄件
+- id: K-13
+  fact: 龙骨下面是干河床，沙更硬（往北两天）
+  gate: false
+  requires: []
+  paths:
+  - node: d02_b_chart
+    kind: main
+    how: 旧河床在舰桥海图上还可分辨
+  - node: d19_meet_02
+    kind: alt
+    how: 陈有指出北面更硬的沙
+- id: K-14
+  gate: true
+  fact: 显示值 = 真实值 × 1.39（真实 = 显示 × 0.72）。水：55 → 39.6。
+  requires:
+  - K-05
+  reveals_in:
+  - END_A
+  paths:
+  - node: d17_bridge_01
+    kind: main
+    how: 现场光带与校准刻线重合
+  - node: d17_x_weigh_fallback
+    kind: last_resort
+    how: 先走秤房可由桶和称重单求得同一比例
+  last_resort: d17_x_weigh_fallback
+- id: K-15
+  gate: false
+  fact: 改表始于二十年前那次危机之后。
+  requires:
+  - K-09
+  paths:
+  - node: d17_weiheng_01
+    kind: main
+    how: 魏衡指认改表开始的冬天
+  - node: d13_night_02
+    kind: alt
+    how: 夜班阿棠守着被改过的字
+- id: K-16
+  fact: 灯是博士坚持不关的
+  gate: false
+  requires: []
+  paths:
+  - node: d01_i_lamp
+    kind: main
+    how: 灯罩和阿棠的说法
+  - node: d03_c2_why
+    kind: alt
+    how: 点灯前追问博士为什么仍要留灯
+- id: K-17
+  fact: 那 30 个人是被灯引来的
+  gate: false
+  requires: []
+  paths:
+  - node: d13_x_bearing
+    kind: main
+    how: 带 D12 的方位，听亲历者画出两条路
+  - node: d13_x_signal
+    kind: alt
+    how: 无线电下一次播报亲口说明人数与来向
+- id: K-18
+  fact: 备用蓄电组在第三机组
+  gate: false
+  requires: []
+  paths:
+  - node: d05_plate
+    kind: main
+    how: 原接线图标出第三台的备用蓄电组
+  - node: d05_tray
+    kind: alt
+    how: 拆机后剩余铜栓与实物线路
+- id: K-19
+  fact: 第三机组可以拆走，拆走船还能走
+  gate: false
+  requires: []
+  paths:
+  - node: d05_talk
+    kind: main
+    how: 魏衡用原两台运转方式说明可拆
+  - node: d05_tray
+    kind: alt
+    how: 现场断开供油后独立开机
+- id: K-20
+  gate: true
+  fact: 拆掉一半船体不会立刻沉——因为船已经陷在沙里。
+  requires:
+  - K-06
+  reveals_in:
+  - END_A
+  paths:
+  - node: d19_calc_02
+    kind: main
+    how: 带负荷算出假设的切割点
+  - node: d19_x_load_fallback
+    kind: last_resort
+    how: 阿棠携实地做过的标线与肋架结果
+  last_resort: d19_x_load_fallback
+- id: K-21
+  gate: false
+  fact: 承重试验：拆下的船体可站 30 / 18 / 8 人（三档）。
+  requires:
+  - K-20
+  reveals_in:
+  - END_A
+  paths:
+  - node: d19_load_02
+    kind: main
+    how: 从正式承重试验取得三档
+  - node: d19_load_03
+    kind: fail
+    how: 失败结果还能比较支点
+  - node: d19_x_load_fallback
+    kind: alt
+    how: 阿棠带砝码和试验记录交班
+- id: K-22
+  gate: true
+  fact: 博士最后一条记录：『我宁愿你们先学会不挑人。』
+  requires:
+  - K-12
+  reveals_in:
+  - END_A
+  paths:
+  - node: d18_tape_01
+    kind: main
+    how: 打开已取出的录音机
+  - node: d18_x_record_fallback
+    kind: last_resort
+    how: 白零在关灯后送来未听的末段
+  last_resort: d18_x_record_fallback
+- id: K-23
+  gate: false
+  fact: 白零三年前就知道数据是假的，一直没说。
+  requires:
+  - K-14
+  reveals_in:
+  - END_A
+  paths:
+  - node: d17_bailing_01
+    kind: main
+    how: 白零第一次说他如何得知
+  - node: d18_bailing_02
+    kind: alt
+    how: 白零在追问后交代当时情形
+- id: K-24
+  fact: 阿棠帮博士抄了二十年
+  gate: true
+  requires: []
+  paths:
+  - node: d16_c_admit
+    kind: main
+    how: 当众承认改过规矩后，阿棠说自己的旧账
+  - node: d18_x_record_fallback
+    kind: last_resort
+    how: 纵查二十年带同一签名的账张
+  last_resort: d18_x_record_fallback
+todo: []
+unknowable:
+- id: 不可知-1
+  content: 沙里那 30 个人，谁是自愿走来的
+  why: 一旦知道，他们就从『人』变成『选择的结果』
+- id: 不可知-2
+  content: 博士有没有爱过拾
+  why: 录音里那句『对不起』之后是 4 秒空白，永远不填
+- id: 不可知-3
+  content: 船能不能再开
+  why: 全作的物理学都在说不能，但没有一个人明说

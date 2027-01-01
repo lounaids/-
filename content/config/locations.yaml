@@ -1,0 +1,83 @@
+# ============================================================================
+# 地点表（02-world §2.1）
+# 规则：content 里出现的地点 id 必须在此登记；邻接关系必须让 BFS 覆盖全部地点。
+# ============================================================================
+schemaVersion: 1
+locations:
+
+  - id: galley
+    name: 生活区
+    hub: true
+    function: "食堂、铺位、一块黑板。全船唯一能同时装下五十人的地方。"
+    exclusive_clues: [K-07]      # 打饭人数与配给发放数的差
+    scent: 铁腥
+    sound: 勺子碰碗
+    unlock: null
+
+  - id: deck
+    name: 甲板
+    function: "船头灯、瞭望台、气闸。看沙、看人、看远处。"
+    exclusive_clues: [K-16]
+    scent: 干沙
+    sound: 风声、舱体金属胀开
+    unlock: null
+
+  - id: bridge
+    name: 舰桥
+    function: "舵轮、海图桌、全船唯一一块资源显示板。"
+    exclusive_clues: [K-04, K-12]
+    scent: 铁锈
+    sound: 显示板的电流声
+    unlock: { requires: "item(pass_signed)", alt: "trust(atong)>=4" }
+
+  - id: engine
+    name: 引擎区
+    function: "三台机组，只有两台在转。第三台的零件被拆去别处了。"
+    exclusive_clues: [K-05]
+    scent: 机油
+    sound: 低频嗡鸣
+    unlock: null
+    sub_areas:
+      - { id: engine_third, name: 第三机组, unlock: { requires: "item(order_signed)", alt: "skill(dismantle)>=4" }, blocked_from_day: 13 }
+
+  - id: ward
+    name: 医疗区
+    function: "六张床、一间隔离室、一台每天只能用两小时的透析机。"
+    exclusive_clues: [K-09]
+    scent: 消毒水
+    sound: 透析机的滴答
+    unlock: null
+
+  - id: hold
+    name: 底舱
+    function: "黑，潮，二十六个人，没有窗。温度比上面高六度。"
+    exclusive_clues: [K-10]
+    scent: 霉
+    sound: 升降机的钢缆
+    unlock: { requires: "any[skill(stealth)>=3, trust(xingshan)>=3]" }
+
+  - id: dome
+    name: 生态穹顶
+    function: "一片勉强活着的绿。全船氧气来源。"
+    exclusive_clues: [K-08]
+    scent: 湿土
+    sound: 水泵
+    unlock: null
+
+# ------------------------------------------------------------------ 拓扑
+edges:
+  - { from: galley, to: deck,    dir: both, lock: null,            note: "一道梯子，二十四小时开着" }
+  - { from: galley, to: ward,    dir: both, lock: null,            note: "走廊" }
+  - { from: galley, to: engine,  dir: both, lock: "flag(engine_locked)", note: "主通道；第13天后需要签字" }
+  - { from: deck,   to: dome,    dir: both, lock: "slot == dusk",      note: "天桥；黄昏起风后不可通行" }
+  - { from: dome,   to: engine,  dir: both, lock: null,            note: "通风管；需 stealth>=3，否则绕行" }
+  - { from: deck,   to: hold,    dir: down, lock: null,            note: "检修口，只能下不能上；上去走引擎区升降机" }
+  - { from: engine, to: hold,    dir: both, lock: null,            note: "升降机" }
+  - { from: engine, to: bridge,  dir: up,   lock: "item(pass_signed)", note: "单向；返回走舰桥内部楼梯" }
+  - { from: bridge, to: galley,  dir: down, lock: null,            note: "内部楼梯" }
+
+# ------------------------------------------------------------------ 空间经济
+economy:
+  move_cost_slot: 0          # 相邻移动免费（保证探索感）
+  max_moves_per_day: 12
+  patrol_all_cost_slot: 1    # 一次巡舱（走完四个地点）耗一个时段

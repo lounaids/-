@@ -1,0 +1,156 @@
+# ============================================================================
+# 第 5–12 天 · 转场（八天压缩）
+# 说明：D6–D12 的完整内容尚未写。本文件用三个节点把八天压缩成"转场"，
+#       但要求：每个被压缩的日子都要给出"发生了什么 + 它为什么重要"，
+#       不许只列事件。语气参照 d01.yaml。
+#       唯一必须保留的机制：第 8 天夜校写下的分配规则（D16 会念出来）。
+# ============================================================================
+schemaVersion: 1
+day: 5
+nodes:
+
+- id: d05_gap_01
+  keyNode: true
+  speaker: null
+  text: |
+    接下来的八天，过得比你想的快。
+
+    第五天，引擎区第三台机组停了。魏衡带着两个人拆了它一半的零件去补另外两台。
+
+    第六天，穹顶的绿开始发黄。园丁一个人待了一整天，出来时手上全是白色的盐。他说没事，四块槽里还有两块活着——没说只剩一块会怎么样。
+
+    第七天，医疗区躺着三个发烧的人。老医生给他们敷了布，然后坐在门口坐到天黑。你问情况，他说「不要紧，这种烧一年来两次」。
+
+    第八天，有人开始把空铺位上的东西收起来。他们把物品一件一件叠，叠完放在床板上，用绳子捆好。
+  interjects:
+    - skill: recall
+      when: all[attr(obs) >= 3]
+      text: "这八天你没有数过任何一个人。你数的是份。"
+  auto:
+    next: d05_gap_01b
+  logLine: "第 5–8 天。机组停了，穹顶黄了，有人开始收空铺位。"
+
+- id: d05_gap_01b
+  keyNode: true
+  speaker: null
+  text: |
+    第九天，食堂里的勺死了。
+
+    她叫勺这个名字，是因为她在食堂打饭打了三十年，也没有人问过她的真名。她把最后一份口粮让给了一个小孩，第二天早上就再也没有起来。阿棠在《船志》上写了三行字，在结尾又添了一句：「她走的时候没有喊任何人。」
+
+    第十天，你在舰桥上站了很久，静静地看着五根资源条。或许它们不动，这条船就不会出问题吧。
+
+    第十一天早上，你醒来的时候，觉得光带上的数字有点不对。你说不出哪里不对，只是觉得眼睛在光条上停得比平时久。
+
+    第十二天，天很好。风小，沙静，能眺望到遥远的地方。你听到有人在甲板上说，好久没有这么好的天了。
+  interjects:
+    - skill: intuit
+      when: all[attr(rea) >= 4]
+      text: "好的天数不对。这条船上，「天很好」通常意味着风要变了。"
+  auto:
+    next: d05_gap_02
+  logLine: "第 9–12 天。勺死了。第十二天，天很好。"
+
+- id: d05_gap_02
+  keyNode: true
+  speaker: atong
+  text: |
+    第八天晚上有夜校。
+
+    夜校不算什么正式的东西，就是晚饭以后阿棠把黑板擦干净，谁想留下就坐下来，自由讨论。平时来的人不多，那天来了二十几个，站着的比坐着的还多。
+
+    阿棠在黑板前面，等着还在往这边走的人们过来。
+
+    然后他写下一行字：
+
+    「如果你明天会变成船上任何一个人——可能是配给官，可能是病人，也可能是那个还没上船的人——你会怎么分？」
+
+    他转过身，把粉笔放下。
+
+    「不用写名字。写完折起来，投进这个箱子，等用得上的那天我们再打开。」
+
+    有人问为什么要写。他说：「今天晚上你写下的这句话，在以后会变成你自己要遵守的规矩；现在，我们先记录下这一切。」
+
+    他把箱子推到桌子中间。
+  interjects:
+    - skill: composure
+      when: all[attr(soc) >= 3]
+      text: "箱子上有一把锁。锁是开着的，钥匙插在上面。"
+  options:
+    - id: opt_rule_contribution
+      text: "按贡献分。"
+      tag: bureaucratic
+      slot: 0
+      effects:
+        - setEnum: rule_written
+          value: by_contribution
+      next: d05_gap_03
+    - id: opt_rule_need
+      text: "按需要分。"
+      tag: kind
+      slot: 0
+      effects:
+        - setEnum: rule_written
+          value: by_need
+      next: d05_gap_03
+    - id: opt_rule_equal
+      text: "平均分。"
+      tag: honest
+      slot: 0
+      effects:
+        - setEnum: rule_written
+          value: equal_share
+      next: d05_gap_03
+    - id: opt_rule_lottery
+      text: "抽签。"
+      tag: silent
+      slot: 0
+      effects:
+        - setEnum: rule_written
+          value: lottery
+      next: d05_gap_03
+    - id: opt_rule_vote
+      text: "让所有人投票。"
+      tag: honest
+      slot: 0
+      effects:
+        - setEnum: rule_written
+          value: everyone_votes
+      next: d05_gap_03
+    - id: opt_rule_dont_care
+      text: "写：无所谓。"
+      tag: silent
+      slot: 0
+      effects:
+        - setEnum: rule_written
+          value: dont_care
+      next: d05_gap_03
+
+- id: d05_gap_03
+  keyNode: true
+  speaker: null
+  text: |
+    你把纸折起来，投进箱子。
+
+    箱子是铁皮的，纸落进去的时候没有声音。你听见的只有自己的手指碰到箱口的那一下。
+
+    阿棠把箱子抱起来，放在黑板底下。他没有问任何人写了什么。
+
+    第十二天晚上，风停了。
+
+    早上六点四十，风停的。这在方舟上算个事件————风一停，沙就静下来，你甚至能看清四百米远的地方。
+    
+    所有人都上到甲板来，站在栏杆边上往外看，谁也没见过这么远。
+
+    你上甲板的时候，阿棠已经在那儿了。他手里拿着那盏从来不点的灯，站在桅杆下面，没有抬头。
+
+    「你听见了吗。」
+
+    你听见了。无线电在响。
+  interjects:
+    - skill: listen
+      when: all[attr(obs) >= 3]
+      text: "一个人声。很轻。在重复同一句话的一半，另一半被杂音吃了。"
+  auto:
+    next: d13_deck_01
+  logLine: "第十二天晚上，风停了。无线电里有声音。"

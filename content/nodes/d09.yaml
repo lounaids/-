@@ -1,0 +1,133 @@
+# ============================================================================
+# 第 9 天 · 一只碗
+# 目标：全作第一次真的死人。它不是事件，是一件要被人处理的事。
+# 语气参照 d01.yaml：每句补足语境，对话完整解释，不要电报体。
+# ============================================================================
+schemaVersion: 1
+day: 9
+nodes:
+
+- id: d09_morning
+  role: morning
+  keyNode: true
+  effects:
+    - recordDeath: { id: spoons_death, origin: ship, name: 穗, life: 在食堂打了三十年饭，最后一份口粮留给了一个孩子。 }
+  text: |
+    勺没来开灶。
+
+    她那碗饭还在昨晚那只蓝边碗里。拿碗的孩子蹲在灶旁，说是勺让他把口粮端走的，他吃过了，又怕勺醒来找不到碗，天没亮就把它送了回来。碗沿缺了一小块，他一直握着没有缺的那一边。
+
+    阿棠从她的铺位回来，把围裙叠了两折。找地方放的时候，手在围裙口袋里摸到一只牛皮纸袋。开饭的人陆续到了，没有人问围裙为什么在他手上。
+
+    勺站过的那个位置靠着墙，墙边留着一柄木铲，另一头落在灶沿上。
+
+    临开饭跑过来一个人，说他可以替勺站一个时段。刚说完他又去看门，像是在等勺从门里出来把那柄木铲拿走。阿棠替他围好围裙，旧纸袋里的东西已经掏干净了，系起来很轻。
+  auto: { next: d09_hub }
+
+- id: d09_hub
+  mode: explore
+  map: galley
+  objective: 给勺准备安放的地方
+  hint: 碗还在灶台。围裙和她的单子在长桌边。
+  text: |
+    发放早餐时，来晚了的人绕到长桌另一边，发现那只缺了一角的碗没有摆上来。
+
+    有人一开口就把身旁的人看了一眼，把问了一半的话咽了回去。
+  interactables:
+    - { id: bowl, pos: [5,3], node: d09_bowl, label: 蓝边碗, slot: 0 }
+    - { id: name, pos: [6,6], node: d09_name, label: 围裙口袋, slot: 0 }
+    - { id: burial, pos: [7,8], node: d09_choose, label: 值班单, slot: 1, requires: flag!(burial_decided), worsening: flag!(burial_decided) }
+    - { id: ink, pos: [11,2], node: d09_ink, label: 红皮簿, slot: 1 }
+  options:
+    - { id: d09_sleep, text: 结束今天, slot: 0, endDay: true, requires: flag(burial_decided), next: d09_night }
+
+- id: d09_bowl
+  text: |
+    端锅的人让孩子把碗带走。他摇了摇头，把碗放到原先勺打饭时一伸手就够得到的那个地方。
+
+    有人在饭点喊了一声勺，叫到一半就转身去挪凳子。那张凳子的凳布晒过，留在地上的那一块颜色比周围都亮。
+
+    孩子把双手放在膝盖上，两个人过来都给他让出一点地方。他没有去领第二份，也没有离开桌面。等到该擦桌的时候，坐在榫扣那头的人把他的碗往木铲那边推了推。
+  auto: { next: d09_hub }
+
+- id: d09_name
+  speaker: atong
+  text: |
+    牛皮纸袋里只有一张旧水票，正面的票号已经模糊了，背面写着一个字：穗。
+
+    阿棠把票放到木铲旁边。
+
+    「她刚来的时候就这么签。那年有三个小孩记不住她的名字，后来全船都跟着他们喊。」
+
+    他把木铲挪开一点，让票的一头露在外面。
+  effects: [{ setFlag: knew_spoons_name, value: true }, { setTrust: atong, delta: 1 }]
+  auto: { next: d09_hub }
+
+- id: d09_choose
+  keyNode: true
+  text: |
+    值班单上写着三个地方，都能暂时安置。
+
+    出了舱门往背风处，能用废板把沙压紧。医疗区的冷柜今天空着一格，可要一直开着，就得从夜班那边拨电。底舱也有地方，只是搬下去以后，只能先记作缺勤。
+
+    搬人的两个早饭前都跟勺说过话。现在一个站在灶边，一个站在门口，谁也没先开口。阿棠把凳子挪开，让他们抬的时候不用绕过桌脚。
+
+    你要做的，是把一个去处写进船志。
+
+    班单最下面原来留着一行，是给夜里赶回来的家人写名字用的。灶边那位把白布浸过水，拧干，重新叠了一回，说他愿意替这一行守着，但得知道在哪里等。
+  options:
+    - { id: sand_burial, text: 在背风处沙葬, slot: 0, effects: [{ setFlag: burial_decided, value: true }, { setFlag: buried_in_sand, value: true }, { sign: { id: sig_d09_sand, text: 穗安葬在甲板下方背风处。 } }], next: d09_sand }
+    - { id: freeze_body, text: 送去医疗区冷柜, slot: 0, effects: [{ setFlag: burial_decided, value: true }, { setFlag: burial_cold, value: true }, { sign: { id: sig_d09_cold, text: 穗暂放医疗区冷柜。 } }], next: d09_cold }
+    - { id: keep_hidden, text: 先安置在底舱, slot: 0, effects: [{ setFlag: burial_decided, value: true }, { setFlag: burial_hidden, value: true }], next: d09_hidden }
+
+- id: d09_sand
+  text: |
+    废板有一面还沾着鱼鳞，不知道是谁用了食堂原来清鱼的那一面。
+
+    两个人往背风处搬板的时候，孩子把蓝边碗抱上甲板，蹲下去试了试埋板的深浅。回来的时候碗里盛了沙，他沿着楼梯口把沙抖掉，最后留了一小撮在掌心。
+  auto: { next: d09_hub }
+
+- id: d09_cold
+  text: |
+    冷柜门里结着霜，霜上贴着一张上次抄过的药签。
+
+    医生把那张往旁边挪了挪，接过你新签的这张。他让人晚一点关机，好等家属回来。
+
+    孩子摸到柜沿，手缩了回来，又去摸自己那只还剩一点温的碗。
+  auto: { next: d09_hub }
+
+- id: d09_hidden
+  text: |
+    邢山在底舱入口接了一边的担子，先把灯放到脚边，再领他们慢慢过门。
+
+    你没有把去处写进船志，把空着的那张单子折了两道。
+
+    食堂那头照常有人喊添饭。孩子坐在第二级台阶上等了很久，没有听见有人喊他回去。
+  effects: [{ setTrust: xingshan, delta: 1 }]
+  auto: { next: d09_hub }
+
+- id: d09_ink
+  text: |
+    红皮簿的背面露出半张被封进去的名册。
+
+    你把它对到灯下，十一行名字上盖着两种线：前六道细而深，一起朝右上挑；后五道粗，尾巴往下垂，和旁边另一支笔试墨的方向一样。缝线里还夹着一小条试纸。
+
+    阿棠过来替你按住封面。你指了指左右两边，问该把哪一条抄进今天的簿子。
+
+    「先各抄一条。纸的方向，照原来放。」
+
+    你收起薄纸以后他仍旧按着封面，等桌前的人走净了才松手。
+  knowledge: [K-10]
+  auto: { next: d09_hub }
+
+- id: d09_night
+  role: night
+  text: |
+    晚饭收得很慢。
+
+    勺的木铲被洗过，被挂回了原来的钉子上。
+
+    阿棠在《船志》上写了三行，写完停了一会儿，又添上一句「她走的时候没有喊任何人」。
+
+    长桌那头少的那只碗，一晚上没有人拿另一只去补。
+  auto: { next: d10_morning }

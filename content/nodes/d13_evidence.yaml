@@ -1,0 +1,14 @@
+schemaVersion: 1
+day: 13
+nodes:
+- id: d13_x_bearing
+  gate: flag(wrote_coordinates)
+  text: |
+    你把昨晚记的方位摊在气闸外面。抱土箱的女人在纸上摸到灯的位置，指给你看她们看见亮光的第一处坡。三十个人原先分在两边的楼顶，她用手指画出两道线，最后在船灯下接成一道。
+  knowledge: [K-17]
+  auto: { next: d13_deck_02 }
+- id: d13_x_signal
+  text: |
+    阿棠换无线电里的布时，扬声孔里再响了一句。昨晚没听清的后半截这回说全了，从两处楼顶下来的人都跟着同一盏灯，到了这里的三十个在等舱门开。阿棠用膝盖顶住小柜，把前半句听完再松开。
+  knowledge: [K-17]
+  auto: { next: d13_night_01 }

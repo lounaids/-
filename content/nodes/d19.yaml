@@ -1,0 +1,566 @@
+# ============================================================================
+# 第 19 天 · 承重（沉浸版）
+# 承重测试要有数字与身体（力）的实感。陈有的"往北两天沙变硬"是关键伏笔。
+# ============================================================================
+schemaVersion: 1
+day: 19
+nodes:
+
+- id: d19_deck_01
+  keyNode: true
+  speaker: null
+  text: |
+    太阳又一次从沙里面爬上来，今天的风不大，远处的沙里有一个人站起来了。
+
+    他走得很慢，每走十几步停一下，停的时候身体往前倾一点，像在试探脚下的沙会不会接吃掉他。
+
+    走了一阵，他突然站住了，把脸上的布拿下来。
+
+    眯着眼，你看见他的脸很老，颧骨很高，胡子是全白的。他没说话，也没挥手，就站定在那儿看着船，不知道在想什么。
+
+    阿棠在你身后站住了。
+
+    「老陈。」
+
+    昨天夜里没有风。沙面上还留着脚印，从很远的地方一条线连到他脚下。你看那条线，能看出他摔过两次——线在那儿断了一小截。
+  interjects:
+    - skill: sight
+      when: all[attr(obs) >= 3]
+      text: "他站的地方沙比旁边硬，颜色深一点。他是挑过位置的。"
+    - skill: intuit
+      when: all[attr(rea) >= 4]
+      text: "他站在约一百米的位置，能听到喊话，又不到气闸底下。他也算好的。"
+  auto:
+    next: d19_hub_01
+  logLine: "第 19 天。沙里有一个人站起来，走到一百米，没有再往前。"
+
+- id: d19_hub_01
+  keyNode: true
+  speaker: null
+  text: |
+    甲板上风也不大，沙子不会突然袭击上面的人的眼睛。
+
+    那个老人还站在一百米外，没走近，也没退，什么都没干。
+
+    引擎区门开着，里面是沉闷的机器声；底舱的钢缆在响，升降机那边有人边喊口号边搬货；医疗区飘出来消毒水苦涩的味道。
+
+    今天还剩{slots_left}个时段。你想先做哪一件。
+  interjects:
+    - skill: composure
+      when: all[attr(soc) >= 3]
+      text: "还有一天。你数了一遍剩下的事，数完了心就沉了。"
+  options:
+    - id: opt_calc
+      text: "在舰桥算。"
+      tag: bureaucratic
+      once: true
+      next: d19_calc_01
+    - id: opt_load_test
+      text: "去甲板做承重试验。"
+      tag: honest
+      once: true
+      next: d19_load_01
+    - id: opt_ask_atong
+      text: "去舱里找阿棠。"
+      tag: kind
+      once: true
+      next: d19_atong_01
+    - id: opt_ask_who
+      text: "下底舱找人搬东西。"
+      tag: honest
+      once: true
+      next: d19_xingshan_01
+    - id: opt_ward
+      text: "去医疗区。"
+      tag: bureaucratic
+      once: true
+      next: d19_ward_01
+    - id: opt_walk_out
+      text: "开气闸，见那个人。"
+      tag: kind
+      once: true
+      next: d19_meet_01
+    - id: opt_end_day
+      text: "就这样吧。到今天为止。"
+      tag: silent
+      slot: 0
+      next: d19_night_01
+
+- id: d19_calc_01
+  keyNode: true
+  speaker: null
+  text: |
+    你在海图桌上摊开一张纸。这张纸是从博士的笔记后面撕下来的，质感比较厚，边缘有些毛。
+
+    你写下来已知的东西：
+
+    「船坐在软的东西上，一年陷六厘米。不过陷进去的东西不会倒，倒了的话才会需要浮力，坐着是不需要的。」
+
+    「如果切掉三分之一，剩下的部分就不再需要浮力，它已经不浮了，现在也是坐在沙上的。」
+
+    你停了很久。这个结论你在十四岁就能算出来。你一直没算，是因为没有人问过"能不能切"。
+
+    你算了两遍，第二遍的数字和第一遍一样。
+
+    剩下的得去甲板上试。
+  interjects:
+    - skill: reckon
+      when: all[attr(rea) >= 3]
+      text: "不是拆了会不会沉。是拆下来那块能不能站人——两个问题。"
+    - skill: dismantle
+      when: all[attr(rea) >= 4]
+      text: "第四肋到第七肋。切这三根，别碰主骨。主骨一断，剩下的会歪。"
+  options:
+    - id: opt_calc_ok
+      text: "继续算。"
+      tag: bureaucratic
+      slot: 0
+      check:
+        id: d19_calc_reckon
+        skill: reckon
+        dcKey: hard
+        kind: white
+        retry: { max: 2 }
+        onSuccess: d19_calc_02
+        onFail: d19_calc_03
+
+- id: d19_calc_02
+  keyNode: true
+  speaker: null
+  text: |
+    纸上的数字是对的。你验算的方式和博士教的一样：先算剩下多少，再算它需要多少，两个数相减，看差的是正还是负。
+
+    结论只有一句：不会倒。
+
+    你在纸上划一条线，标出切口位置——第四肋到第七肋，绕开主骨。画完把纸折起来放进口袋。
+
+    走到门口你回头看了一次海图桌。桌面上还有一张纸，边角压着铜块，是博士留下的。
+
+    你走过去看。纸上有个模糊的箭头，从船尾指出去，指到纸边缘就断了。旁边一行小字被水浸过，你只能认出两个字：
+
+    「往北。」
+  interjects:
+    - skill: recall
+      when: all[attr(obs) >= 4]
+      text: "这个箭头他画了很多遍。纸上有好几层压痕，都是同一个方向。"
+  effects:
+    - addEvidence: K-20
+  auto:
+    next: d19_hub_01
+  logLine: "你算出来了：切掉三分之一，船不会倒。"
+
+- id: d19_calc_03
+  keyNode: true
+  speaker: null
+  text: |
+    你算到第三遍，中间有个数字对不上。
+
+    揉了纸重新算，第二次还是对不上。
+
+    四百七十三。四百七十九。差六个。
+
+    那六个人你算不出来记在谁头上——到底是算漏了，还是船上本来就少了六个。你翻了一遍名册，五十个；又翻了一遍配给单，四十九个。
+
+    天光往下走。你把纸折起来放进口袋，没写结论。
+
+    走出舰桥时才想起来：你一直没问过，那多出来的一个人是谁。
+  interjects:
+    - skill: reckon
+      when: all[attr(rea) >= 2]
+      text: "差六个。你怕的不是算错，是不知道自己算漏了什么。"
+  effects:
+    - adjust: { what: nerves, value: -1 }
+  auto:
+    next: d19_hub_01
+
+- id: d19_load_01
+  keyNode: true
+  speaker: null
+  text: |
+    你把三袋面粉搬上切下来的船壳。每加一袋，你用铅笔在壳上划一道。
+
+    面粉袋压在铁皮上发出闷响，响完静下来，你才敢划那一道。
+
+    划到第九道的时候，壳响了一下，像有人在铁皮下面弹了一下。
+
+    阿棠不知什么时候站在你后面，举起了手。
+  interjects:
+    - skill: steady
+      when: all[attr(act) >= 3]
+      text: "第一道到第八道声音不一样。第九道开始变闷，变闷说明在下陷，不是裂。"
+  options:
+    - id: opt_try_more
+      text: "再加两袋。"
+      tag: honest
+      slot: 0
+      check:
+        id: d19_load_steady
+        skill: steady
+        dcKey: hard
+        kind: white
+        retry: { max: 2 }
+        onSuccess: d19_load_02
+        onFail: d19_load_03
+    - id: opt_stop_here
+      text: "停。就九道。"
+      tag: coward
+      slot: 0
+      effects:
+        - addEvidence: K-21
+      next: d19_load_04
+
+- id: d19_load_02
+  keyNode: true
+  speaker: null
+  text: |
+    你把手放在第九道划痕上，等壳不响了，再加一袋。
+
+    第十道。壳没响，但沉了一点，不怎么明显，这是手心的感觉告诉你的。
+
+    第十一道。第十二道时，阿棠抓住了你的手腕。
+
+    「够了。」
+
+    他蹲下去，用指节敲了三下壳听回声：第一下很实，第二下也是，第三下有点空。
+
+    「站着，三十个。坐着，十八个。睡觉，八个。」
+
+    他站起来，拍了拍手上的灰。
+
+    「三十个，跟你那天数的一样。接满了就正好。」
+  interjects:
+    - skill: dismantle
+      when: all[attr(rea) >= 4]
+      text: "第三下空的地方是接缝。不会立刻断，但先烂。"
+  effects:
+    - addEvidence: K-21
+    - setFlag: load_test_done
+      value: true
+  auto:
+    next: d19_load_04
+
+- id: d19_load_03
+  keyNode: true
+  speaker: null
+  text: |
+    你把手放在划痕上，等壳不响了，再加一袋。
+
+    壳从中间裂开一条缝，声音很脆，像踩断了干树枝——那声音在甲板上传很远，远处有人抬起头看向这边。
+
+    面粉袋滑下去两袋，落在沙上，破了。面粉扬起来白了一片，像沙子一样被风吹走。
+
+    阿棠没骂你。他蹲下去收起破的那两袋，把撒出来的装回去，装的时候一粒一粒地捡，捡了很久。
+
+    然后他站起来说：
+
+    「站着，八个。坐着，四个。」
+
+    他没说别的。
+
+    那天下午你一直在想那个数字。八个。你数过三十个，现在只救得了八个。
+  interjects:
+    - skill: dismantle
+      when: all[attr(rea) >= 4]
+      text: "裂的位置在第七道下面。切时你选晚了，应该从第五道开始。"
+  effects:
+    - addEvidence: K-21
+    - setFlag: load_test_failed
+      value: true
+    - adjust: { what: hope, value: -2 }
+  auto:
+    next: d19_load_04
+
+- id: d19_load_04
+  keyNode: true
+  speaker: null
+  text: |
+    阿棠从口袋掏出一个小本子，翻开给你看。
+
+    上面是他自己算的：三个数字，三十、十八、八。底下画了三条线，一条比一条短。最后一页是个日期，两天前。
+
+    「我算了两天。」他说，「第一天算出二十六个，第二天重算，三十个。多出来四个，是我把孩子重量算轻了——孩子比大人轻一半，船上没人知道，没人称过孩子。」
+
+    他把本子合上，塞回口袋。
+
+    「我没告诉你，是想等你自己算出来。」
+
+    你问，要是你算不出来呢。
+
+    「那我明天就当你算出来了。」他说，「反正结果一样，只是你得少一天。」
+  interjects:
+    - skill: empathize
+      when: all[attr(soc) >= 3]
+      text: "他两天前就在算了。不说是因为想让你相信这个数字。"
+  effects:
+    - setTrust: atong
+      delta: 2
+  auto:
+    next: d19_hub_01
+  logLine: "阿棠两天前就算过了。他一直在等你算出来。"
+
+- id: d19_atong_01
+  keyNode: true
+  speaker: atong
+  text: |
+    阿棠在食堂，坐在昨天那张桌前，灯罩还在他手里，划痕还在。
+
+    「你要问拆船。」
+
+    你问他怎么知道。
+
+    「你今天在甲板上搬东西，我听见了，你在数袋子。」他把灯放下来，「船上只有两种人会数袋子：分不到的，和要动手的。」
+
+    你说那你说吧。
+
+    「不会倒。船坐在沙上，切掉三分之一它也不会倒——它早就不浮了，不是靠水托着的。」
+
+    你问他怎么算出来的。
+
+    「我算了两天。」
+
+    他停了一下。
+
+    「三十、十八、八。要睡觉的话只有八个，剩下二十二个人得坐着或站着。你得想清楚他们要在上面待多久——要是岸一直没到，要坐多久。」
+  interjects:
+    - skill: research
+      when: all[attr(rea) >= 4]
+      text: "他说「我算了两天」时没有犹豫。他记得自己从哪里开始算。"
+    - skill: empathize
+      when: all[attr(soc) >= 4]
+      text: "他没问你算没算。直接给了数字，因为他知道你没算。"
+  effects:
+    - addEvidence: K-20
+    - addEvidence: K-21
+    - setTrust: atong
+      delta: 1
+  auto:
+    next: d19_hub_01
+  logLine: "阿棠说他算了两天：不会倒。三十、十八、八。"
+
+- id: d19_xingshan_01
+  keyNode: true
+  speaker: xingshan
+  text: |
+    底舱里二十六个人都在。没人问你来干什么——他们已经知道，或者学会了不问。
+
+    邢山从木箱上站起来。
+
+    「你要人搬东西。」
+
+    你说是。
+
+    「能搬的十九个。剩下七个不能站太久：三个老的，两个腿上有旧伤，还有两个不能弯腰。」
+
+    他往黑的那边看了一眼，那边有人坐着。
+
+    「我可以把人给你，但先问你一个问题。答不上来，我就不给。」
+
+    你问什么。
+
+    「拆下来的那半，谁下去。」
+
+    他没催你，也没给时间。
+
+    「我的人？上面的人？抽签？你现在说，我照你说的办；现在不说，明天到了那半船上，他们自己会分。」
+  interjects:
+    - skill: composure
+      when: all[attr(soc) >= 4]
+      text: "他不是在为难你。真的想知道——手上十九个人，得先知道让谁上。"
+  options:
+    - id: opt_answer_now
+      text: "「底舱的人先下去。」"
+      tag: honest
+      slot: 0
+      effects:
+        - setFlag: promise_hold_first
+          value: true
+        - setTrust: xingshan
+          delta: 2
+        - adjust: { what: hope, value: 1 }
+      next: d19_hub_01
+    - id: opt_answer_later
+      text: "「我现在答不了。」"
+      tag: silent
+      slot: 0
+      effects:
+        - setTrust: xingshan
+          delta: 1
+      next: d19_hub_01
+    - id: opt_answer_no
+      text: "「按名单排。」"
+      tag: bureaucratic
+      slot: 0
+      effects:
+        - setTrust: xingshan
+          delta: -1
+        - adjust: { what: humanity, value: -1 }
+      next: d19_hub_01
+
+- id: d19_ward_01
+  keyNode: true
+  speaker: null
+  text: |
+    医疗区还剩一个人躺着——第十四天你救回来的那个，现在能睁眼、能喝东西，但还不能下床。
+
+    儒家长者在收拾药柜，把空盒子叠起来，叠得很正，一层一层。
+
+    「你要拆船。」
+
+    你问他怎么知道。
+
+    「你昨天在纸上画线，我看见了。从这儿能看见舰桥的灯。」他把最后一个空盒子叠上去，手抖了一下，盒子掉下来。
+
+    他没捡。
+
+    「拆的话，先把我们抬下去，这两个人。」
+
+    你问哪两个。
+
+    「一个躺着的，一个我。」他说，「我搬不动东西，也走不远。把我留在这边，就是让我自己走过去。那我宁可你直接说。」
+
+    他弯腰把盒子捡起来，重新叠上去。
+
+    「船要走，得先决定谁不走。」
+  interjects:
+    - skill: empathize
+      when: all[attr(soc) >= 3]
+      text: "他说「我们」时，把躺着的那个人也算进去了。一直在替那个人说话。"
+  effects:
+    - setFlag: ward_knows
+      value: true
+    - adjust: { what: humanity, value: 1 }
+  auto:
+    next: d19_hub_01
+
+- id: d19_meet_01
+  keyNode: true
+  speaker: null
+  text: |
+    你开了气闸，走出去四十米。
+
+    老人还站在一百米。没走近，也没退。
+
+    隔着六十米看对方。风把他的布吹起一角，他用一只手按住。
+
+    他抬了一次手，不像打招呼，更像让你回去——手掌朝下，往下按了两下，「退」的动作。
+
+    「别过来。」他说。声音比你想的清楚，也比你想的平静。
+
+    「我不是来要位子的。」
+
+    他把手放下。
+
+    「我是来告诉你一件事的。说完我就走。」
+  interjects:
+    - skill: empathize
+      when: all[attr(soc) >= 4]
+      text: "他不想进来。知道进来要占一个位子，站一百米是把这道理站给你看。"
+  options:
+    - id: opt_go_closer
+      text: "再走近一点。"
+      tag: honest
+      slot: 0
+      check:
+        id: d19_approach_endure
+        skill: endure
+        dcKey: normal
+        kind: white
+        retry: { max: 1 }
+        onSuccess: d19_meet_02
+        onFail: d19_meet_03
+    - id: opt_return
+      text: "回去。"
+      tag: coward
+      slot: 0
+      next: d19_hub_01
+
+- id: d19_meet_02
+  keyNode: true
+  speaker: null
+  text: |
+    你走到三十米的时候，他开口了。
+
+    「往北走两天，沙变硬。」
+
+    你没听清，又问了一句。
+
+    「沙是软的，你们都以为整片沙都一样软。不一样的。往北走两天，有一片地方沙是硬的，下面是一层石头。我昨天从那边过来，走过来才发现——那边能站人，能打桩。」
+
+    他抬起手，指了指船尾的方向。
+
+    「你们要拆的话，拆了往北拖。拖两天到那片硬地上，拆下来的那半边就能立住，不会陷；不拖的话，就地拆，下个月一场风，它就散了。」
+
+    他说完就转身了。走了几步又回头补了一句：
+
+    「我叫陈有。」
+
+    然后他就走了，走得比来的时候快，像不想让你看见他走路的姿势。
+  interjects:
+    - skill: dismantle
+      when: all[attr(rea) >= 4]
+      text: "往北两天。加上拆的工期，你得在三天之内动手。今天是第十九天。"
+  effects:
+    - setFlag: heard_the_29th
+      value: true
+    - addEvidence: K-13
+    - adjust: { what: hope, value: 2 }
+  auto:
+    next: d19_hub_01
+  logLine: "老人说他不是来要位子的。他说往北两天，沙变硬。他叫陈有。"
+
+- id: d19_meet_03
+  keyNode: true
+  speaker: null
+  text: |
+    你走到五十米时，腿开始抖。
+
+    不是冷，是这两天没怎么吃东西，这几天没怎么睡。你蹲下来等了会儿，等腿不抖了再站起来。
+
+    抬头时老人还在那儿，没走近，也没催你。
+
+    你往回走。走回气闸，阿棠在门口等你。他什么也没问，只是把水递过来——半杯，温的。
+
+    「他说什么了。」
+
+    你说你没走到。
+
+    「那你明天还去吗。」
+
+    你喝了水，没回答。
+  effects:
+    - damage: { res: health, value: 2 }
+  auto:
+    next: d19_hub_01
+
+- id: d19_night_01
+  keyNode: true
+  speaker: null
+  text: |
+    夜里，气闸那边有人敲门。
+
+    三下，很轻，间隔一样长。
+
+    阿棠去开的。门口站着那个老人，脸上的布拿在手里。
+
+    「我叫陈有。」
+
+    他说完这句就坐在了门口，不再说话了。坐在门槛上，背对着沙，面朝着走廊，两只手放在膝盖上。
+
+    阿棠没关灯，把门开着，站在他旁边，一直站到天亮。
+
+    早上你去看的时候，陈有已经睡着了，头靠着门框；阿棠还站着，眼睛睁着，手放在灯的钩子上。
+  interjects:
+    - skill: empathize
+      when: all[attr(soc) >= 3]
+      text: "他先说名字，再说别的。有名有姓的人，才不能被当成一个数目。"
+    - skill: recall
+      when: all[attr(obs) >= 4]
+      text: "阿棠站的位置和二十年前那晚一样。那天他也在门口，等博士回来。"
+  effects:
+    - setFlag: heard_the_29th
+      value: true
+    - setFlag: chen_you_stayed
+      value: true
+  auto:
+    next: d20_deck_01
+  logLine: "第 19 天结束。陈有坐在气闸门口，阿棠陪他站了一夜。"
