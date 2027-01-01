@@ -1,8 +1,0 @@
-schemaVersion: 1
-day: 1
-nodes:
-- id: d01_x_authority
-  text: |
-    签字处有一行铅印的小字，领用单要由当日有权的人落名。博士的那一栏从上星期起没有新笔画。夹页上没有交代下一位是谁。阿棠帮你扶住纸，让你把这两行都读过去。
-  knowledge: [K-03]
-  auto: { next: d01_l_sign }
